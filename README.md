@@ -10,11 +10,19 @@ The same ordering service is available to Claude Desktop, Cursor and other AI as
 
 More screens are in [docs/screenshots](docs/screenshots). For the design and its reasons, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Live app
+
+- Web app: https://twiggy-genie-api-tw0z.onrender.com
+- MCP server: `https://twiggy-genie-api-tw0z.onrender.com/mcp`
+- Health check: https://twiggy-genie-api-tw0z.onrender.com/health
+
+It runs on a free plan that sleeps when idle, so the first request can take a minute.
+
 ## Status
 
 - **Works and is tested locally:** web app, REST API, MCP server, Genie with the built-in rules engine, order simulator, group orders.
 - **Written but not tested against the live service:** Genie on the Claude API. It has been tested only against a mock of that API, because no API key was available.
-- **Not deployed yet.** Configuration for Render and Vercel is included. See [Deployment](#deployment).
+- **Deployed on Render with a Neon database.** The live app uses the rules engine. See [Deployment](#deployment).
 
 ## Features
 
@@ -206,6 +214,7 @@ The tests start their own temporary PostgreSQL. Results from 27 December 2026, o
 | Diet, allergy, budget and confirmation violations in scenarios | 0 |
 | Browser journey | 11 of 11 steps, on desktop and on mobile size |
 | MCP Inspector 0.17.2 | All eight tools ran successfully |
+| Live site on Render | Desktop browser journey passed 11 of 11 steps; all eight MCP tools ran through MCP Inspector |
 
 The scenarios averaged 1.63 tool calls and 165 ms per chat turn. **These scenario results are for the rules engine, not Claude.** Its rules were improved using failures found in these same scenarios, so expect lower success on phrasing it has not seen. The scenarios use a fixed lunchtime clock so that opening hours do not change the outcome. Full output is in [tests/results/scenarios-rules.json](tests/results/scenarios-rules.json).
 
@@ -223,13 +232,13 @@ You need accounts on GitHub, [Neon](https://neon.tech) (or Supabase) and [Render
 
 **Optional: web app on Vercel.** Import the repository, set **Root Directory** to `frontend` and `VITE_API_URL` to the Render address. Then set `CORS_ORIGINS` in Render to the Vercel address.
 
-The build and start commands in `render.yaml` were tested in a clean copy with an empty database, but not on Render itself.
+The live app was deployed this way. The optional Vercel setup has not been tested.
 
 ## Known limitations
 
-- Claude, Claude Desktop, Cursor, Render and Vercel have not been tested live.
+- Claude, Claude Desktop, Cursor and Vercel have not been tested live.
 - Voice input and location sharing were not tested with a real microphone or device location.
-- Restaurants follow their opening hours in Indian time, so most refuse orders late at night. For automated tests that may run at any hour, set `OPENING_HOURS=ignore`.
+- Restaurants follow their opening hours in Indian time, so most refuse orders late at night. The Render configuration sets `OPENING_HOURS=ignore`, so on the live app only restaurants marked closed in the dataset refuse orders.
 - Allergy checks rely on the dataset, and some listings look incomplete: 93 "Fish Fry" dishes list no allergens. Do not rely on this app for a real allergy.
 - Allergens the dataset does not track are flagged as unverified, because the app cannot check them.
 - Through MCP, the server cannot verify that a person approved an order. It depends on the connected assistant asking first.

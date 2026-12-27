@@ -25,5 +25,7 @@ services:
         generateValue: true
       - key: STATE_ENCRYPTION_KEY
         generateValue: true
-      - key: OPENING_HOURS # "ignore" checks only is_open, so orders work at any hour
-        value: enforce
+      # Checks only is_open, so demos and automated tests work at any hour.
+      # Use "enforce" to apply each restaurant's opening times (IST) as well.
+      - key: OPENING_HOURS
+        value: ignore
