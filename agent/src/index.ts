@@ -1,6 +1,7 @@
 export { Genie, applyConstraints, mergeIntent, type ConversationStore, type StoredConversation, type TurnReport } from "./orchestration/genie.ts";
 export { extract, extractAllergens, type Extraction, type Vocabulary } from "./orchestration/extract.ts";
 export { AnthropicProvider } from "./providers/anthropic.ts";
+export { LlmProvider } from "./providers/llm.ts";
 export { RulesProvider } from "./providers/rules.ts";
 export * from "./providers/types.ts";
 export { loadMemory, type Memory } from "./memory/memory.ts";

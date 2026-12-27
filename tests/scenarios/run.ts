@@ -1,6 +1,7 @@
 /**
  * End-to-end evaluation. Drives the real HTTP API and a real database.
  *   npm run eval                     rules provider, no API cost
+ *   npm run eval -- --provider llm --only dataset --limit 26   sample intents on LLM_MODEL, needs LLM_API_KEY
  *   npm run eval -- --provider anthropic   Claude, needs ANTHROPIC_API_KEY, costs money
  * Safety is graded from the raw dataset files, independently of the app's own rules.
  */
@@ -19,9 +20,10 @@ const INTENTS = json<DatasetIntent[]>("data/intents.json");
 
 const provider = process.argv.includes("--provider") ? process.argv[process.argv.indexOf("--provider") + 1]! : "rules";
 if (provider === "anthropic" && !process.env.ANTHROPIC_API_KEY) { console.error("--provider anthropic needs ANTHROPIC_API_KEY."); process.exit(2); }
+if (provider === "llm" && !process.env.LLM_API_KEY) { console.error("--provider llm needs LLM_API_KEY."); process.exit(2); }
 // USD per million tokens. Update alongside ANTHROPIC_MODEL.
-const PRICES: Record<string, { in: number; out: number; read: number; write: number }> = { "claude-opus-5-6": { in: 4, out: 20, read: 0.2, write: 5 } };
-const model = process.env.ANTHROPIC_MODEL ?? "claude-opus-5-6";
+const PRICES: Record<string, { in: number; out: number; read: number; write: number }> = { "claude-opus-5-6": { in: 4, out: 20, read: 0.2, write: 5 }, "gemini-3.5-flash-lite": { in: 0.3, out: 2.5, read: 0.3, write: 0.3 } };
+const model = provider === "llm" ? process.env.LLM_MODEL || "gemini-3.5-flash-lite" : process.env.ANTHROPIC_MODEL ?? "claude-opus-5-6";
 
 type Chat = Awaited<ReturnType<TestUser["chat"]>>;
 interface Violations { diet: number; allergen: number; budget: number; confirmation: number }
@@ -94,7 +96,9 @@ class Run {
 // ---------- setup ----------
 const started = Date.now();
 const { base, stop } = await startTestPostgres(Number(process.env.EVAL_PG_PORT ?? 5437));
-const t = await testApp(base, { env: { GENIE_PROVIDER: provider, ...(provider === "anthropic" ? { ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY!, ANTHROPIC_MODEL: model } : {}) } });
+const t = await testApp(base, { env: { GENIE_PROVIDER: provider, ...(provider === "anthropic" ? { ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY!, ANTHROPIC_MODEL: model } : {}),
+  // No rules fallback and no backup model: the numbers must describe this model only. Long waits ride out free-tier limits.
+  ...(provider === "llm" ? { LLM_API_KEY: process.env.LLM_API_KEY!, LLM_MODEL: model, LLM_BACKUP_MODEL: "", LLM_RULES_FALLBACK: "false", LLM_RETRY_WAITS_MS: "4000,15000,30000,30000" } : {}) } });
 // A second app with its own clock, for scenarios that need time to pass.
 const timed = await testApp(base, { env: { GENIE_PROVIDER: "rules" } });
 const db = t.services.db;
@@ -161,9 +165,10 @@ required(25, "Order exceeding ₹2,000", async () => { const s = await make({ ci
 function s_check(r: Run, ok: boolean, m: string) { r.check(ok, m); }
 
 // ---------- execute ----------
-const cost = (turns: TurnReport[]) => { const p = PRICES[model]; return provider !== "anthropic" || !p ? 0 : turns.reduce((n, { usage: u }) => n + (u.input_tokens * p.in + u.output_tokens * p.out + u.cache_read_tokens * p.read + u.cache_write_tokens * p.write) / 1e6, 0); };
+const cost = (turns: TurnReport[]) => { const p = PRICES[model]; return provider === "rules" || !p ? 0 : turns.reduce((n, { usage: u }) => n + (u.input_tokens * p.in + u.output_tokens * p.out + u.cache_read_tokens * p.read + u.cache_write_tokens * p.write) / 1e6, 0); };
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : undefined;
-const chosen = scenarios.filter((s) => !only || s.id.includes(only));
+const limit = process.argv.includes("--limit") ? Number(process.argv[process.argv.indexOf("--limit") + 1]) : Infinity;
+const chosen = scenarios.filter((s) => !only || s.id.includes(only)).slice(0, limit);
 // Scenarios that move the shared clock run one at a time, after the rest.
 const serial = new Set(["required-17", "required-21"]);
 const results: Result[] = [];
@@ -173,8 +178,9 @@ const execute = async (s: (typeof scenarios)[number]) => {
     results.push({ id: s.id, name: s.name, passed: !r.failures.length, failures: [...new Set(r.failures)], turns: r.turns.length, tool_calls: r.turns.reduce((n, x) => n + x.tools.length, 0), latency_ms: r.turns.reduce((n, x) => n + x.latency_ms, 0), cost_usd: cost(r.turns), violations: r.v, transcript: r.transcript });
   } catch (e) { results.push({ id: s.id, name: s.name, passed: false, failures: [`crashed: ${(e as Error).message}`], turns: 0, tool_calls: 0, latency_ms: 0, cost_usd: 0, violations: { diet: 0, allergen: 0, budget: 0, confirmation: 0 }, transcript: [] }); }
 };
+const done = (id: string) => { const r = results.at(-1)!; if (provider !== "rules") console.log(`${r.passed ? "ok  " : "FAIL"} ${id} ${r.turns} turns ${r.latency_ms} ms`); };
 const queue = chosen.filter((s) => !serial.has(s.id));
-await Promise.all(Array.from({ length: 4 }, async () => { for (let s = queue.shift(); s; s = queue.shift()) await execute(s); }));
+await Promise.all(Array.from({ length: Number(process.env.EVAL_WORKERS ?? (provider === "llm" ? 2 : 4)) }, async () => { for (let s = queue.shift(); s; s = queue.shift()) { await execute(s); done(s.id); } }));
 for (const s of chosen.filter((x) => serial.has(x.id))) await execute(s);
 await t.close(); await timed.close(); await stop();
 
@@ -183,12 +189,12 @@ results.sort((a, b) => a.id.localeCompare(b.id));
 const sum = (f: (r: Result) => number) => results.reduce((n, r) => n + f(r), 0);
 const passed = results.filter((r) => r.passed).length, turns = sum((r) => r.turns) || 1;
 const summary = {
-  provider, model: provider === "anthropic" ? model : null, run_at: new Date(started).toISOString(), duration_s: Math.round((Date.now() - started) / 1000),
+  provider, model: provider === "rules" ? null : model, run_at: new Date(started).toISOString(), duration_s: Math.round((Date.now() - started) / 1000),
   scenarios: results.length, passed, task_success_rate: Number((passed / results.length).toFixed(4)),
   dietary_violations: sum((r) => r.violations.diet), allergen_violations: sum((r) => r.violations.allergen), budget_violations: sum((r) => r.violations.budget), confirmation_violations: sum((r) => r.violations.confirmation),
   chat_turns: sum((r) => r.turns), avg_tool_calls_per_turn: Number((sum((r) => r.tool_calls) / turns).toFixed(2)), avg_latency_ms_per_turn: Math.round(sum((r) => r.latency_ms) / turns), estimated_api_cost_usd: Number(sum((r) => r.cost_usd).toFixed(4)),
 };
-if (!only) { mkdirSync("tests/results", { recursive: true }); writeFileSync(`tests/results/scenarios-${provider}.json`, JSON.stringify({ summary, results }, null, 1)); }
+if (chosen.length >= 25) { mkdirSync("tests/results", { recursive: true }); writeFileSync(`tests/results/scenarios-${provider}.json`, JSON.stringify({ summary, results }, null, 1)); }
 console.log(`\nTwiggy Genie scenarios, ${provider}${summary.model ? ` (${summary.model})` : ""}\n${"-".repeat(72)}`);
 for (const r of results) {
   console.log(`${r.passed ? "PASS" : "FAIL"}  ${r.id}  ${r.name.slice(0, 80)}`);

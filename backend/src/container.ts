@@ -1,5 +1,5 @@
 /** Composition root: builds every service once and wires the modules together. */
-import { AnthropicProvider, Genie, RulesProvider, type AgentProvider, type TurnReport, type Vocabulary } from "@twiggy/agent";
+import { AnthropicProvider, Genie, LlmProvider, RulesProvider, type AgentProvider, type TurnReport, type Vocabulary } from "@twiggy/agent";
 import { pino, type Logger } from "pino";
 import type { Config } from "./config.ts";
 import { createPrisma, type Db } from "./db.ts";
@@ -31,7 +31,10 @@ export function createServices(cfg: Config, o: Overrides = {}): Services {
   ]).then(([d, restaurants]) => ({ dishes: d.map((x) => x.name), cuisines: Object.fromEntries(d.map((x) => [x.name, x.restaurant.cuisine])), restaurants })).catch((e: unknown) => { vocabulary = undefined; throw e; }));
   const useClaude = cfg.provider === "anthropic" || (cfg.provider === "auto" && cfg.anthropicKey);
   if (useClaude && !cfg.anthropicKey) throw new Error("GENIE_PROVIDER=anthropic needs ANTHROPIC_API_KEY.");
-  const provider = o.provider ?? (useClaude ? new AnthropicProvider({ apiKey: cfg.anthropicKey!, model: cfg.model, effort: cfg.effort }) : new RulesProvider());
+  const useLlm = !useClaude && (cfg.provider === "llm" || (cfg.provider === "auto" && cfg.llm.apiKey));
+  if (useLlm && !cfg.llm.apiKey) throw new Error("GENIE_PROVIDER=llm needs LLM_API_KEY.");
+  const provider = o.provider ?? (useClaude ? new AnthropicProvider({ apiKey: cfg.anthropicKey!, model: cfg.model, effort: cfg.effort })
+    : useLlm ? new LlmProvider({ ...cfg.llm, apiKey: cfg.llm.apiKey! }) : new RulesProvider());
   const genie = new Genie({
     commerce, store: conversations, provider, sealer, vocabulary: loadVocabulary,
     onTurn: (r) => { log.info({ intent: r.intent.intent, state: r.state, tools: r.tools.map((t) => t.name), ms: r.latency_ms, usage: r.usage }, "genie turn"); o.onTurn?.(r); },

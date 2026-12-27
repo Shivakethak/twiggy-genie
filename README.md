@@ -8,7 +8,7 @@ The same ordering service is available to Claude Desktop, Cursor and other AI as
 |---|---|---|
 | ![Chat with dish cards](docs/screenshots/chat-desktop.png) | ![Order confirmation](docs/screenshots/confirm-desktop.png) | ![Order tracking](docs/screenshots/tracking-mobile.png) |
 
-More screens are in [docs/screenshots](docs/screenshots). For the design and its reasons, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+More screens are in [docs/screenshots](docs/screenshots). For the design and its reasons, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Live app
 

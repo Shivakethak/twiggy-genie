@@ -45,10 +45,10 @@ export class Genie {
       extraction.intent.intent = "decline_order";
       memory.pending = null; memory.state = transition(memory.state, "DECLINED");
     }
-    const session = { usage: { input_tokens: 0, output_tokens: 0, cache_read_tokens: 0, cache_write_tokens: 0, llm_calls: 0 } as Usage };
+    const session = { usage: { input_tokens: 0, output_tokens: 0, cache_read_tokens: 0, cache_write_tokens: 0, llm_calls: 0, fallbacks: 0 } as Usage };
     const history = conv.messages.slice(-HISTORY);
     while (history[0]?.role === "assistant") history.shift();
-    if (provider.extractIntent && !(awaiting && approved)) {
+    if (provider.extractIntent && !(awaiting && approved) && (!provider.extractWhenUnclearOnly || extraction.intent.intent === "unclear")) {
       const model = await provider.extractIntent(text, history, session.usage);
       if (model) mergeIntent(extraction, model, text);
     }
@@ -201,5 +201,5 @@ function suggestions(m: Memory, x: Extraction, t: ToolExecutor, hadCart: boolean
 }
 const addUsage = (a: Usage, b: Usage): Usage => ({
   input_tokens: a.input_tokens + b.input_tokens, output_tokens: a.output_tokens + b.output_tokens, cache_read_tokens: a.cache_read_tokens + b.cache_read_tokens,
-  cache_write_tokens: a.cache_write_tokens + b.cache_write_tokens, llm_calls: a.llm_calls + b.llm_calls,
+  cache_write_tokens: a.cache_write_tokens + b.cache_write_tokens, llm_calls: a.llm_calls + b.llm_calls, fallbacks: a.fallbacks + b.fallbacks,
 });

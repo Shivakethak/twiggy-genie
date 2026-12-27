@@ -43,7 +43,7 @@ export interface RestaurantFilters {
   spice_level?: number; query?: string; open_only?: boolean; page?: number; page_size?: number;
 }
 export interface RestaurantPage { results: RestaurantWithDishes[]; pagination: { page: number; page_size: number; total: number; total_pages: number }; notes: string[] }
-export interface Meta { provider: "anthropic" | "rules"; model: string | null; opening_hours_enforced: boolean; simulated_delivery: boolean }
+export interface Meta { provider: "anthropic" | "llm" | "rules"; model: string | null; opening_hours_enforced: boolean; simulated_delivery: boolean }
 const enc = encodeURIComponent;
 
 export const api = {
