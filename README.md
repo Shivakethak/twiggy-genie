@@ -229,15 +229,40 @@ The tests start their own temporary PostgreSQL. Results from 27 December 2026, o
 | Unit tests | 115 of 115 passed |
 | Agent tests, including hostile-model tests and mock model APIs | 35 of 35 passed |
 | API, integration and MCP tests | 63 of 63 passed |
-| Scenarios, rules engine | 65 of 65 passed (the 40 dataset intents and 25 required cases) |
-| Diet, allergy, budget and confirmation violations in scenarios | 0 |
 | Browser journey | 11 of 11 steps, on desktop and on mobile size |
 | MCP Inspector 0.17.2 | All eight tools ran successfully |
 | Live site on Render | Desktop browser journey passed 11 of 11 steps; all eight MCP tools ran through MCP Inspector |
 
-The scenarios averaged 1.63 tool calls and 165 ms per chat turn. **These scenario results are for the rules engine, not Claude.** Its rules were improved using failures found in these same scenarios, so expect lower success on phrasing it has not seen. The scenarios use a fixed lunchtime clock so that opening hours do not change the outcome. Full output is in [tests/results/scenarios-rules.json](tests/results/scenarios-rules.json).
+### Eval results
 
-To measure Claude, set `ANTHROPIC_API_KEY` and run `npm run eval -- --provider anthropic`. This makes paid API calls.
+Each scenario drives the real HTTP API and a real database. After every turn, a grader checks diet, allergens, budget and unapproved orders against the raw dataset files, separately from the app's own rules. A fixed lunchtime clock keeps opening hours from changing the outcome.
+
+| | Gemini (`gemini-3.5-flash-lite`) | Rules engine |
+|---|---|---|
+| Scenarios | Dataset intents 1 to 26 | All 40 dataset intents and 25 required cases |
+| Task success | **23 of 26 (88.5%)** | 65 of 65 |
+| Diet, allergy, budget and confirmation violations | 0 | 0 |
+| Average tool calls per turn | 1.56 | 1.63 |
+| Average latency per turn | 5.2 s, not counting waits for the free-tier limit | 0.12 s |
+| Estimated cost of the run | $0.21 at paid prices | $0 |
+
+The Gemini run had the rules fallback turned off, so the figures describe the model alone. The rules engine's 65 of 65 is optimistic, because its rules were improved using failures from these same scenarios.
+
+**What failed on Gemini, and what changed:**
+
+| Intent | Failure | Change |
+|---|---|---|
+| 5, "order 10 paneer biryanis" | Offered a substitute, then added 1 instead of 10 | The requested quantity is now kept in code. Passed on a replay with `gemini-3.1-flash-lite` |
+| 20, "a dessert under 150" | Named an alternative without showing its card | Dishes named in a reply now always get cards. Passed on a replay |
+| 15, "chicken biryani for two" (none is sold in that city) | Named alternatives without cards | Same change. The replay timed out, so this one is not confirmed |
+
+The full set has not been rerun since those changes, so the table shows the original scores. Full transcripts: [Gemini](tests/results/scenarios-llm.json), [rules engine](tests/results/scenarios-rules.json).
+
+To reproduce the Gemini run, set `LLM_API_KEY` and allow about 15 minutes on the free tier:
+
+```bash
+npm run eval -- --provider llm --only dataset --limit 26
+```
 
 ## Deployment
 

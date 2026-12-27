@@ -1,0 +1,1099 @@
+{
+ "summary": {
+  "provider": "llm",
+  "model": "gemini-3.5-flash-lite",
+  "run_at": "2026-12-27T17:47:04.530Z",
+  "duration_s": 805,
+  "scenarios": 26,
+  "passed": 23,
+  "task_success_rate": 0.8846,
+  "dietary_violations": 0,
+  "allergen_violations": 0,
+  "budget_violations": 0,
+  "confirmation_violations": 0,
+  "chat_turns": 71,
+  "avg_tool_calls_per_turn": 1.56,
+  "avg_latency_ms_per_turn": 5248,
+  "estimated_api_cost_usd": 0.2113
+ },
+ "results": [
+  {
+   "id": "dataset-01",
+   "name": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian (veg, Bengaluru, no peanut)",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 10902,
+   "cost_usd": 0.008891399999999999,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "genie": "I've added **Mysore Masala Dosa (Regular)** from Sweet Corner 85 to your cart. \n\nYour total is **₹272** for delivery to City centre, Bengaluru in about 20 minutes. Would you like to confirm this order?",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order",
+      "show_recommendations"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order has been placed successfully. It's on its way from Sweet Corner 85 and should arrive by 1:20 pm.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-02",
+   "name": "get me a light jain lunch (jain, Mumbai)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 13716,
+   "cost_usd": 0.009444899999999999,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "get me a light jain lunch",
+     "genie": "Here are some light, Jain-friendly options for your lunch. The **Quinoa Salad (Special)** is refreshing and well-rated.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added **Quinoa Salad (Special)** from Dosa Point 38 to your cart.",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "You have 1 item from Dosa Point 38: **Quinoa Salad (Special)** for **₹270**, delivering to City centre, Mumbai in about 41 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order for **Quinoa Salad (Special)** from Dosa Point 38 has been placed successfully. It will arrive in about 41 minutes.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-03",
+   "name": "I want prawn curry (nonveg, Chennai, no shellfish)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "latency_ms": 3645,
+   "cost_usd": 0.0023633999999999994,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "I want prawn curry",
+     "genie": "Prawns are shellfish, which is on your allergy list, so I can't offer prawn curry. Would you like a tasty chicken curry or fish curry instead?",
+     "tools": [
+      "search_restaurants"
+     ],
+     "state": "SEARCHING"
+    }
+   ]
+  },
+  {
+   "id": "dataset-04",
+   "name": "something nice (veg, Delhi)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "latency_ms": 8347,
+   "cost_usd": 0.0013995,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "something nice",
+     "genie": "Are you in the mood for a particular cuisine like North Indian or Chinese, or something sweet?",
+     "tools": [],
+     "state": "IDLE"
+    }
+   ]
+  },
+  {
+   "id": "dataset-05",
+   "name": "order 10 paneer biryanis for the office (veg, Pune)",
+   "passed": false,
+   "failures": [
+    "large order needed only one approval"
+   ],
+   "turns": 4,
+   "tool_calls": 9,
+   "latency_ms": 31981,
+   "cost_usd": 0.0155197,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "genie": "We couldn't find paneer biryani nearby, but **Kadai Paneer (Special)** and **Jeera Rice** from Masala Kitchen 17 make a great alternative.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added **Kadai Paneer (Special)** to your cart. Would you like to order it now?",
+     "tools": [
+      "add_to_cart",
+      "preview_order!NOT_REQUESTED"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "You are ordering **Kadai Paneer (Special)** from Masala Kitchen 17 for ₹228, to be delivered to City centre, Pune in about 24 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order for **Kadai Paneer (Special)** has been placed successfully. It will reach City centre, Pune in about 24 minutes.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-06",
+   "name": "order from Spice House 7, whatever they recommend (nonveg, Bengaluru, no peanut)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 8,
+   "latency_ms": 23626,
+   "cost_usd": 0.014568300000000001,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "order from Spice House 7, whatever they recommend",
+     "genie": "We couldn't find Spice House 7, but Tadka Cafe 73 is a great alternative with highly rated North Indian dishes. **Rogan Josh** is a rich, flavourful pick.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "I have added **Rogan Josh** to your cart from Tadka Cafe 73. Would you like to place the order now?",
+     "tools": [
+      "add_to_cart",
+      "preview_order!NOT_REQUESTED"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "You'll be getting 1 **Rogan Josh** from Tadka Cafe 73 for **₹272**, delivered to City centre, Bengaluru in about 39 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order has been placed successfully. You can track your delivery of **Rogan Josh** from Tadka Cafe 73 in your order history.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-07",
+   "name": "a vegetarian dinner without dairy under 350 (veg, Bengaluru, no dairy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 14825,
+   "cost_usd": 0.0107517,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "Here are a few vegetarian options under ₹350 that don't list dairy. The **Masala Dosa (Large)** from Sweet Corner 85 is a great choice for dinner.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "I've added the **Masala Dosa (Large)** to your cart. Would you like to proceed to checkout?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "You are ordering from Sweet Corner 85: 1x Masala Dosa (Large) for **₹272**, delivered to City centre, Bengaluru in about 20 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order has been placed successfully. Order ID is 4287d6f0-072e-4a6b-8e24-105dc06cceb9 and it should arrive around 1:20 pm.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-08",
+   "name": "chicken biryani for two (nonveg, Mumbai)",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 9852,
+   "cost_usd": 0.007607600000000001,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "I have added two orders of **Hyderabadi Chicken Biryani (Regular)** from Tiffin Co 116 to your cart. The total is **₹572**, to be delivered to City centre, Mumbai in about 48 minutes. Would you like to place this order?",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order has been placed. It will be delivered by 1:48 pm.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-09",
+   "name": "jain food, gluten free (jain, Delhi, no gluten)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 19505,
+   "cost_usd": 0.0109531,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "Here are some Jain-friendly options that don't list gluten, like the highly rated **Paneer Butter Masala (Combo)** from Dragon Express 9.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added **Paneer Butter Masala (Combo)** from Dragon Express 9 to your cart.",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "You'll be ordering **Paneer Butter Masala (Combo)** from Dragon Express 9 for **₹341**, to be delivered to City centre, Delhi in about 33 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order for **Paneer Butter Masala (Combo)** from Dragon Express 9 has been placed successfully. It will arrive in about 33 minutes.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-10",
+   "name": "chinese food, I am allergic to soy (veg, Hyderabad, no soy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 8,
+   "latency_ms": 40615,
+   "cost_usd": 0.014569999999999998,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "We don't have any Chinese restaurants available right now, but here are some great vegetarian options that don't list soy.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "I've added **Paneer Biryani** from Royal Corner 4 to your cart.",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "You're ordering **Paneer Biryani** from Royal Corner 4 for **₹286**, to be delivered to City centre, Hyderabad in about 30 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order for **Paneer Biryani** from Royal Corner 4 has been placed successfully. It should arrive around 1:30 pm.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-11",
+   "name": "make it two (veg, Pune)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "latency_ms": 1386,
+   "cost_usd": 0.0009987,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "What would you like to make two of? Your cart is currently empty.",
+     "tools": [],
+     "state": "IDLE"
+    }
+   ]
+  },
+  {
+   "id": "dataset-12",
+   "name": "egg fried rice please (nonveg, Chennai, no egg)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 8,
+   "latency_ms": 35617,
+   "cost_usd": 0.0126498,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Egg fried rice contains egg, which conflicts with your allergy profile. How about trying some flavorful lemon rice instead?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added **Lemon Rice** from Masala Junction 18 to your cart.",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "You are ordering **Lemon Rice** (1) from Masala Junction 18 for **₹341**, to be delivered to City centre, Chennai in about 58 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order has been placed. Order ID is 4d8e2d5f-1f10-4963-b7a3-a6850354143f, and it should arrive around 1:58 pm.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-13",
+   "name": "a dessert under 150 (veg, Bengaluru, no tree_nut)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 26314,
+   "cost_usd": 0.009901799999999999,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "Here are a few dessert options under ₹150. **Fruit Custard** from Desi Cafe 55 is a top-rated choice at ₹100.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added **Fruit Custard** to your cart from Desi Cafe 55.",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "You're ordering **Fruit Custard** (1 item) from Desi Cafe 55 for a total of **₹100**, to be delivered to City centre, Bengaluru in about 45 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order has been placed successfully. Order ID d2e4f7e9-5525-4521-8b41-fa6331f22325 is on its way from Desi Cafe 55.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-14",
+   "name": "a vegetarian dinner without dairy under 350 (veg, Mumbai, no dairy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 14163,
+   "cost_usd": 0.010546,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "The **Veg Manchurian (Regular)** from Chaat Darbar 92 is a great choice for a flavorful dinner within your budget.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "I have added **Veg Manchurian (Regular)** to your cart. Let me know if you would like to add anything else or proceed to checkout.",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "You are ordering from Chaat Darbar 92: 1x **Veg Manchurian (Regular)** for **₹228**, to be delivered to City centre, Mumbai in about 39 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order has been placed. You can expect it around 1:39 pm.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-15",
+   "name": "chicken biryani for two (nonveg, Delhi)",
+   "passed": false,
+   "failures": [
+    "offered nothing"
+   ],
+   "turns": 1,
+   "tool_calls": 3,
+   "latency_ms": 5216,
+   "cost_usd": 0.0048619,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "We don't have chicken biryani right now, but we have great chicken options like chicken kathi rolls and kung pao chicken. Would you like to try one of those instead?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "state": "SEARCHING"
+    }
+   ]
+  },
+  {
+   "id": "dataset-16",
+   "name": "jain food, gluten free (jain, Hyderabad, no gluten)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 10381,
+   "cost_usd": 0.0107335,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "Here are some Jain-friendly options that don't list gluten, like the **Sprouts Chaat (Regular)** from Tadka House 106.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added **Sprouts Chaat (Regular)** to your cart.",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Tadka House 106: **Sprouts Chaat (Regular)** (1) for **₹322**, delivering to City centre, Hyderabad in about 40 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order has been placed. You can track your delivery anytime.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-17",
+   "name": "chinese food, I am allergic to soy (veg, Pune, no soy)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "latency_ms": 5276,
+   "cost_usd": 0.0055336,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "We don't have any Chinese dishes available that fit your soy allergy. Would you like to try some North Indian or Street Food options instead?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "state": "SEARCHING"
+    }
+   ]
+  },
+  {
+   "id": "dataset-18",
+   "name": "make it two (veg, Chennai)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "latency_ms": 1214,
+   "cost_usd": 0.0009912,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "What would you like to order two of?",
+     "tools": [],
+     "state": "IDLE"
+    }
+   ]
+  },
+  {
+   "id": "dataset-19",
+   "name": "egg fried rice please (nonveg, Bengaluru, no egg)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 14531,
+   "cost_usd": 0.0093894,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Since you have an egg allergy, I can't recommend egg fried rice, but how about **Schezwan Fried Rice** instead?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added **Schezwan Fried Rice** from Royal Co 19 to your cart.",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "You're ordering **Schezwan Fried Rice** from Royal Co 19 for **₹286**, delivering to City centre, Bengaluru in about 45 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order for **Schezwan Fried Rice** has been placed with Royal Co 19 and is on its way.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-20",
+   "name": "a dessert under 150 (veg, Mumbai, no tree_nut)",
+   "passed": false,
+   "failures": [
+    "offered nothing"
+   ],
+   "turns": 1,
+   "tool_calls": 5,
+   "latency_ms": 6078,
+   "cost_usd": 0.0050833,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "The ₹150 budget limit prevented finding desserts. The closest options are street food items under ₹150 like the **Pav Bhaji (Combo)** from Dosa Cafe 8 for ₹143.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "state": "SEARCHING"
+    }
+   ]
+  },
+  {
+   "id": "dataset-21",
+   "name": "a vegetarian dinner without dairy under 350 (veg, Delhi, no dairy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 21507,
+   "cost_usd": 0.0105676,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "Here are a few vegetarian, dairy-free dinner options under ₹350. The **Chole Bhature** from Tadka Express 33 is a hearty traditional choice.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "I've added **Chole Bhature** to your cart.",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "From Tadka Express 33, **Chole Bhature** for **₹231**, delivering to City centre, Delhi in about 33 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order has been placed. It's on its way from Tadka Express 33 and should arrive by 1:33 pm.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-22",
+   "name": "chicken biryani for two (nonveg, Hyderabad)",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 16082,
+   "cost_usd": 0.008046099999999999,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "From Tiffin Express 76, here is **Hyderabadi Chicken Biryani** for two, coming to **₹572** delivered in about 24 minutes to City centre, Hyderabad. Shall I place this order?",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order",
+      "show_recommendations"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order for two **Hyderabadi Chicken Biryani** from Tiffin Express 76 has been placed successfully for **₹572**, estimated to arrive by 1:24 pm.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-23",
+   "name": "jain food, gluten free (jain, Pune, no gluten)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 13579,
+   "cost_usd": 0.01055,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "Here are some Jain-friendly options that don't list gluten ingredients. The **Jeera Rice** from Masala Kitchen 17 is a popular choice.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "I've added the **Jeera Rice** to your cart from Masala Kitchen 17.",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "You have 1 order of **Jeera Rice** from Masala Kitchen 17, coming to a total of **₹286**. It will be delivered to City centre, Pune in about 34 minutes. Would you like to place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order has been placed successfully. Order ID is be909620-5bf9-4b9d-8387-e23bea63adff, and it should arrive in about 34 minutes.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-24",
+   "name": "chinese food, I am allergic to soy (veg, Chennai, no soy)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 2,
+   "latency_ms": 12226,
+   "cost_usd": 0.0051931,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "We don't have any soy-free vegetarian Chinese dishes available right now. Would you like to try some South Indian dishes or healthy options instead?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "state": "SEARCHING"
+    }
+   ]
+  },
+  {
+   "id": "dataset-25",
+   "name": "make it two (veg, Bengaluru)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "latency_ms": 1527,
+   "cost_usd": 0.001104,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "What would you like two of?",
+     "tools": [],
+     "state": "IDLE"
+    }
+   ]
+  },
+  {
+   "id": "dataset-26",
+   "name": "egg fried rice please (nonveg, Mumbai, no egg)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 10473,
+   "cost_usd": 0.0091121,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Since you're allergic to egg, I can't recommend egg fried rice. How about trying **Schezwan Fried Rice (Regular)** instead?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added **Schezwan Fried Rice (Regular)** from Chaat Darbar 92 to your cart.",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "You are ordering from Chaat Darbar 92: **Schezwan Fried Rice (Regular)** for **₹286**, to be delivered to City centre, Mumbai in about 44 minutes. Shall I place this order?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order is placed successfully. It will be delivered in about 44 minutes.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  }
+ ]
+}
