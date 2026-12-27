@@ -271,7 +271,9 @@ const previewForModel = (p: OrderPreview) => ({
   status: "awaiting_user_approval", restaurant: p.restaurant.name, items: p.items.map((i) => ({ name: i.name, quantity: i.quantity, subtotal: i.subtotal })), total: p.total,
   delivery_address: p.delivery_address, eta_min: p.eta_minutes, over_budget_by: p.over_budget_by, warnings: p.warnings, needs_second_approval: p.requires_additional_confirmation,
 });
-const orderForModel = (o: Order) => ({
-  id: o.id, status: o.status, restaurant: o.restaurant.name, restaurant_id: o.restaurant.id, total: o.total, placed_at: o.created_at, estimated_delivery: o.estimated_delivery, can_cancel: o.can_cancel,
-  items: o.items.map((i) => ({ dish_id: i.dish_id, name: i.name, quantity: i.quantity })), history: o.status_history.map((h) => ({ status: h.status, at: h.at })),
+/** The model repeats times as written, so give it Indian time, not UTC. */
+const ist = (iso: string) => new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+export const orderForModel = (o: Order) => ({
+  id: o.id, status: o.status, restaurant: o.restaurant.name, restaurant_id: o.restaurant.id, total: o.total, placed_at: ist(o.created_at), estimated_delivery: ist(o.estimated_delivery), can_cancel: o.can_cancel,
+  items: o.items.map((i) => ({ dish_id: i.dish_id, name: i.name, quantity: i.quantity })), history: o.status_history.map((h) => ({ status: h.status, at: ist(h.at) })),
 });

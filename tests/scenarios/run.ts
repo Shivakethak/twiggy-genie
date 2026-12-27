@@ -98,7 +98,7 @@ const started = Date.now();
 const { base, stop } = await startTestPostgres(Number(process.env.EVAL_PG_PORT ?? 5437));
 const t = await testApp(base, { env: { GENIE_PROVIDER: provider, ...(provider === "anthropic" ? { ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY!, ANTHROPIC_MODEL: model } : {}),
   // No rules fallback and no backup model: the numbers must describe this model only. Long waits ride out free-tier limits.
-  ...(provider === "llm" ? { LLM_API_KEY: process.env.LLM_API_KEY!, LLM_MODEL: model, LLM_BACKUP_MODEL: "", LLM_RULES_FALLBACK: "false", LLM_RETRY_WAITS_MS: "4000,15000,30000,30000" } : {}) } });
+  ...(provider === "llm" ? { LLM_API_KEY: process.env.LLM_API_KEY!, LLM_MODEL: model, LLM_BACKUP_MODEL: "", LLM_RULES_FALLBACK: "false", LLM_RETRY_WAITS_MS: "4000,15000,30000,30000", LLM_MIN_GAP_MS: process.env.LLM_MIN_GAP_MS ?? "4300" } : {}) } });
 // A second app with its own clock, for scenarios that need time to pass.
 const timed = await testApp(base, { env: { GENIE_PROVIDER: "rules" } });
 const db = t.services.db;
@@ -175,15 +175,16 @@ const results: Result[] = [];
 const execute = async (s: (typeof scenarios)[number]) => {
   try {
     const r = await s.run();
-    results.push({ id: s.id, name: s.name, passed: !r.failures.length, failures: [...new Set(r.failures)], turns: r.turns.length, tool_calls: r.turns.reduce((n, x) => n + x.tools.length, 0), latency_ms: r.turns.reduce((n, x) => n + x.latency_ms, 0), cost_usd: cost(r.turns), violations: r.v, transcript: r.transcript });
+    results.push({ id: s.id, name: s.name, passed: !r.failures.length, failures: [...new Set(r.failures)], turns: r.turns.length, tool_calls: r.turns.reduce((n, x) => n + x.tools.length, 0), latency_ms: r.turns.reduce((n, x) => n + x.latency_ms - x.usage.waited_ms, 0), cost_usd: cost(r.turns), violations: r.v, transcript: r.transcript });
   } catch (e) { results.push({ id: s.id, name: s.name, passed: false, failures: [`crashed: ${(e as Error).message}`], turns: 0, tool_calls: 0, latency_ms: 0, cost_usd: 0, violations: { diet: 0, allergen: 0, budget: 0, confirmation: 0 }, transcript: [] }); }
 };
-const done = (id: string) => { const r = results.at(-1)!; if (provider !== "rules") console.log(`${r.passed ? "ok  " : "FAIL"} ${id} ${r.turns} turns ${r.latency_ms} ms`); };
+const done = (id: string) => { const r = results.at(-1)!; if (provider !== "rules") console.log(`${r.passed ? "ok  " : "FAIL"} ${id} ${r.turns} turns ${r.latency_ms} ms`); if (provider !== "rules" && !r.passed) console.log("     " + r.failures.join("; ") + "\n" + r.transcript.map((x) => `     > ${x.user}\n       ${x.genie.replaceAll("\n", " ")} [${x.tools.join(", ")}]`).join("\n")); };
 const queue = chosen.filter((s) => !serial.has(s.id));
 await Promise.all(Array.from({ length: Number(process.env.EVAL_WORKERS ?? (provider === "llm" ? 2 : 4)) }, async () => { for (let s = queue.shift(); s; s = queue.shift()) { await execute(s); done(s.id); } }));
 for (const s of chosen.filter((x) => serial.has(x.id))) await execute(s);
 await t.close(); await timed.close(); await stop();
 
+// Time spent waiting for a free-tier rate limit is left out of latency.
 // ---------- report ----------
 results.sort((a, b) => a.id.localeCompare(b.id));
 const sum = (f: (r: Result) => number) => results.reduce((n, r) => n + f(r), 0);

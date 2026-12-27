@@ -18,11 +18,26 @@ More screens are in [docs/screenshots](docs/screenshots). For the design and its
 
 It runs on a free plan that sleeps when idle, so the first request can take a minute.
 
-## Status
+**Test login:** `demo@twiggy.example` / `TwiggyDemo2026!` (vegetarian, peanut allergy, Bengaluru, ₹500 budget). It is shared and public, so do not store anything personal in it. You can also register your own account.
 
-- **Works and is tested locally:** web app, REST API, MCP server, Genie with the built-in rules engine, order simulator, group orders.
-- **Written but not tested against the live service:** Genie on the Claude API. It has been tested only against a mock of that API, because no API key was available.
-- **Deployed on Render with a Neon database.** The live app uses the rules engine. See [Deployment](#deployment).
+**Test token for MCP:** see [Integration token](#integration-token).
+
+## Feature status
+
+| Requirement | Status |
+|---|---|
+| M1 Auth and profile | Done. Per-user isolation is tested |
+| M2 Commerce API, ETA, order simulator, closed restaurants | Done |
+| M3 MCP server, eight tools | Done. Checked on the live site with MCP Inspector. Not tried in Claude Desktop or Cursor |
+| M4 Genie agent | Done. Runs on Gemini, with a rules engine as backup when the free quota is used up |
+| M5 Guardrails in code | Done. Diet, allergens, second approval above ₹2,000, injected text |
+| M6 Evals | Done. See [Tests and evals](#tests-and-evals) |
+| G1 Streaming with a readable tool trace | Done |
+| G2 Preference memory from past orders | Done |
+| G3 Live order tracking (SSE) | Done |
+| Bonus: Hinglish, group orders, time-of-day suggestions | Done. Hinglish covers common phrases |
+| Bonus: voice in and out | Built on browser speech features. Not tested with a real microphone |
+| Bonus: weather-based suggestions | Not built |
 
 ## Features
 
@@ -38,7 +53,7 @@ It runs on a free plan that sleeps when idle, so the first request can take a mi
 
 ## Stack
 
-React 19, Vite, TypeScript, Tailwind CSS, Zustand · Node.js 22, Express 5, Prisma 7, PostgreSQL · MCP TypeScript SDK (Streamable HTTP) · Claude API · Vitest, Playwright
+React 19, Vite, TypeScript, Tailwind CSS, Zustand · Node.js 22, Express 5, Prisma 7, PostgreSQL · MCP TypeScript SDK (Streamable HTTP) · Gemini or Claude · Vitest, Playwright
 
 ```
 shared/       schemas, food safety rules, distance and ETA
@@ -87,14 +102,15 @@ To use your own PostgreSQL instead, set `DATABASE_URL` and skip `npm run db`.
 
 **Production build.** `npm run build && npm start` serves the API and the web app together on port 4000.
 
-### Turn on Claude
+### Choose the AI model
 
-Genie uses a built-in rules engine until you set an API key. The rules engine has the same tools and safety checks but understands a narrower range of phrasing.
+Genie picks the first of these that is configured:
 
-1. Create a key in the [Claude Console](https://platform.claude.com/) and set `ANTHROPIC_API_KEY` in `.env`.
-2. Restart the backend. `GET /health` should report `"genie":"anthropic"`.
+1. **Claude**, if `ANTHROPIC_API_KEY` is set. Tested only against a mock of the API.
+2. **Gemini**, if `LLM_API_KEY` is set. Create a free key in [Google AI Studio](https://aistudio.google.com/apikey). Groq, OpenRouter and other OpenAI-compatible services should also work if you change `LLM_BASE_URL` and `LLM_MODEL`, but only Gemini has been tried.
+3. **The built-in rules engine**, with no key. It has the same tools and safety checks but understands a narrower range of phrasing.
 
-The default model is `claude-opus-5-6`, which requires 30-day data retention on your Anthropic organization. If a request is declined by the model's safety system, the API's fallback setting retries it on another Claude model. Change the model with `ANTHROPIC_MODEL`.
+`GET /health` shows which one is active: `anthropic`, `llm` or `rules`. Gemini's free tier allows 15 requests a minute, and one chat turn uses about four. When it runs out before a turn has started, the rules engine answers that turn.
 
 ## Environment variables
 
@@ -107,7 +123,10 @@ The default model is `claude-opus-5-6`, which requires 30-day data retention on 
 | `PUBLIC_URL` | `http://localhost:4000` | Backend address shown in MCP instructions. On Render it is detected |
 | `ANTHROPIC_API_KEY` | empty | Enables Claude |
 | `ANTHROPIC_MODEL`, `ANTHROPIC_EFFORT` | `claude-opus-5-6`, `low` | Model and effort |
-| `GENIE_PROVIDER` | `auto` | `auto`, `anthropic` or `rules` |
+| `LLM_API_KEY` | empty | Enables Gemini or another OpenAI-compatible model |
+| `LLM_BASE_URL`, `LLM_MODEL`, `LLM_BACKUP_MODEL` | Gemini, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite` | Service and models |
+| `LLM_RULES_FALLBACK` | `true` | Lets the rules engine answer when the model is unavailable |
+| `GENIE_PROVIDER` | `auto` | `auto`, `anthropic`, `llm` or `rules` |
 | `HIGH_VALUE_LIMIT` | `2000` | Orders above this need a second approval |
 | `CONFIRMATION_TTL_SECONDS` | `600` | How long a confirmation is valid |
 | `DELIVERY_FEE`, `TAX_PERCENT` | `0`, `0` | The dataset has no fees |
@@ -195,7 +214,7 @@ All paths start with `/api`. Success returns `{"data": …}` and failure returns
 
 `GET /health` (without `/api`) reports the server, database and active Genie provider.
 
-## Tests
+## Tests and evals
 
 ```bash
 npm run check   # types, then unit, agent, API and MCP tests
@@ -207,8 +226,8 @@ The tests start their own temporary PostgreSQL. Results from 27 December 2026, o
 
 | Check | Result |
 |---|---|
-| Unit tests | 114 of 114 passed |
-| Agent tests, including hostile-model and mock Claude API tests | 29 of 29 passed |
+| Unit tests | 115 of 115 passed |
+| Agent tests, including hostile-model tests and mock model APIs | 34 of 34 passed |
 | API, integration and MCP tests | 63 of 63 passed |
 | Scenarios, rules engine | 65 of 65 passed (the 40 dataset intents and 25 required cases) |
 | Diet, allergy, budget and confirmation violations in scenarios | 0 |
@@ -228,11 +247,23 @@ You need accounts on GitHub, [Neon](https://neon.tech) (or Supabase) and [Render
 2. **App.** In Render, choose **New → Blueprint** and select the repository. [render.yaml](render.yaml) sets everything up and asks only for `DATABASE_URL`. The build creates the tables and imports the dataset. Render then serves the web app, API and MCP server from one address.
 3. **Check.** Open `https://YOUR-BACKEND/health`, place a test order, and list the tools with MCP Inspector.
 
-**Optional: Claude.** Add `ANTHROPIC_API_KEY` in Render's environment settings.
+**AI model.** Add `LLM_API_KEY` (Gemini) or `ANTHROPIC_API_KEY` (Claude) in Render's environment settings.
 
 **Optional: web app on Vercel.** Import the repository, set **Root Directory** to `frontend` and `VITE_API_URL` to the Render address. Then set `CORS_ORIGINS` in Render to the Vercel address.
 
 The live app was deployed this way. The optional Vercel setup has not been tested.
+
+## AI usage log
+
+This project was built with Claude Code (Claude Opus 5.6) on 27 December 2026.
+
+| Area | How AI was used |
+|---|---|
+| Requirements | I supplied the problem statement, dataset and a detailed build prompt |
+| Design and code | Claude Code proposed the architecture and wrote the application code |
+| Tests, evals and docs | Claude Code wrote and ran them, and fixed the failures it found |
+| Accounts and deployment | I set up GitHub, Neon and Render; Claude Code wrote the configuration and tested the live site |
+| In the product | Genie uses Gemini at run time, with a rules engine as backup |
 
 ## Known limitations
 

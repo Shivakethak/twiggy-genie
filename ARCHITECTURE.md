@@ -15,7 +15,7 @@ flowchart LR
     Genie --> Exec["Tool executor<br/>+ approval checks"] --> Commerce
     Sim["Order simulator"] --> Commerce
   end
-  Genie <-->|"messages, tool calls"| Claude["Claude API<br/>(optional)"]
+  Genie <-->|"messages, tool calls"| Claude["Gemini or Claude API"]
   Commerce --> DB[("PostgreSQL<br/>Neon / Supabase")]
 ```
 
@@ -96,12 +96,12 @@ The server is stateless: each POST builds a server for one authenticated user an
 sequenceDiagram
   participant U as User
   participant G as Orchestrator
-  participant P as Provider (Claude or rules)
+  participant P as Provider (Gemini, Claude or rules)
   participant X as Tool executor
   participant S as Commerce service
   U->>G: message
   G->>G: drop dead confirmations, extract limits, detect approval
-  opt Claude provider
+  opt model provider, when needed
     G->>P: structured intent extraction
     P-->>G: extra detail, merged under the user's own words
   end
@@ -116,7 +116,7 @@ sequenceDiagram
   G->>G: save message and state
 ```
 
-**Providers.** `AnthropicProvider` runs a streaming tool loop on the Claude API. `RulesProvider` is a deterministic planner that needs no API key and understands common English and Hinglish requests. Both use the same executor, tools and state machine, so the safety properties do not depend on which one is active.
+**Providers.** `LlmProvider` runs a streaming tool loop on Gemini or any OpenAI-compatible API, and is what the live app uses. If the service fails before the turn has run a tool or shown text, the rules engine answers that turn instead. It never switches halfway, because repeating cart changes would be unsafe. `AnthropicProvider` runs a streaming tool loop on the Claude API. `RulesProvider` is a deterministic planner that needs no API key and understands common English and Hinglish requests. All three use the same executor, tools and state machine, so the safety properties do not depend on which one is active.
 
 **What the model can and cannot do.** It chooses searches, picks dishes and writes the reply. It cannot:
 
@@ -219,7 +219,7 @@ A simulator moves orders forward. Its due times are stored in PostgreSQL, so a r
 |---|---|---|
 | One backend process for REST, MCP and Genie | Guarantees shared rules; one thing to deploy | They cannot scale separately yet |
 | Stateless MCP | No session leaks; survives restarts | No server-initiated messages |
-| Rules provider besides Claude | Runs without a key; tests are free and repeatable | Narrower language understanding, and a second planner to maintain |
+| Rules engine as well as a model | Works through quota limits and without a key; tests are free and repeatable | Narrower language understanding, and a second planner to maintain |
 | Session lookup on every request | Real logout | One extra query per request |
 | One restaurant per cart | Matches one delivery per order | Mixed orders need two carts in sequence |
 | In-process live events | No Redis needed | Only one backend instance is supported |
