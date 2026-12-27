@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.pgdata*/
+backend/src/generated/
+*.log
+.vercel/
+tests/results/*.tmp.json

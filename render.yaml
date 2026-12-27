@@ -1,0 +1,29 @@
+# Render blueprint for the backend (REST API, MCP server and Genie in one process).
+# Render asks for DATABASE_URL when you create the service. Optional, added later in the
+# dashboard: ANTHROPIC_API_KEY (turns on Claude) and CORS_ORIGINS (only if the web app is on Vercel).
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: node
+    plan: free
+    region: singapore
+    # Build tools are devDependencies, and NODE_ENV=production would skip them.
+    # The import is an idempotent upsert, so repeating it on each deploy is safe.
+    buildCommand: npm ci --include=dev && npm run build && npm run db:migrate && npm run db:seed
+    startCommand: npm start
+    healthCheckPath: /health
+    # Live order updates are delivered in-process, so run a single instance.
+    numInstances: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL # Neon or Supabase direct (non-pooled) connection string
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: STATE_ENCRYPTION_KEY
+        generateValue: true
+      - key: OPENING_HOURS # "ignore" checks only is_open, so orders work at any hour
+        value: enforce

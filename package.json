@@ -1,0 +1,53 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "backend",
+    "mcp-server",
+    "agent",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/supertest": "^7.2.1",
+    "concurrently": "^10.1.0",
+    "embedded-postgres": "^18.4.0-beta.17",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prisma": "^7.10.1",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "db": "tsx scripts/local-db.ts",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:generate": "prisma generate",
+    "setup": "npm run db:generate && npm run db:migrate && npm run db:seed",
+    "dev": "concurrently -n api,web -c yellow,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "tsx watch backend/src/server.ts",
+    "dev:web": "npm run dev -w frontend",
+    "build": "npm run db:generate && npm run build:server && npm run build -w frontend",
+    "build:server": "tsx scripts/build-server.ts",
+    "start": "node --enable-source-maps dist/server.js",
+    "typecheck": "concurrently -g \"tsc --noEmit -p .\" \"tsc --noEmit -p frontend\"",
+    "test": "concurrently -g -n unit,agent,api \"npm:test:unit\" \"npm:test:agent\" \"npm:test:api\"",
+    "test:unit": "vitest run --project unit",
+    "test:agent": "tsx scripts/test-on.ts 5435 tests/agent",
+    "test:api": "tsx scripts/test-on.ts 5436 tests/integration tests/mcp",
+    "e2e": "tsx tests/e2e/journey.ts",
+    "eval": "tsx tests/scenarios/run.ts",
+    "check": "npm run typecheck && npm test"
+  }
+}

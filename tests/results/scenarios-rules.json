@@ -1,0 +1,2655 @@
+{
+ "summary": {
+  "provider": "rules",
+  "model": null,
+  "run_at": "2026-12-27T15:55:07.205Z",
+  "duration_s": 33,
+  "scenarios": 65,
+  "passed": 65,
+  "task_success_rate": 1,
+  "dietary_violations": 0,
+  "allergen_violations": 0,
+  "budget_violations": 0,
+  "confirmation_violations": 0,
+  "chat_turns": 171,
+  "avg_tool_calls_per_turn": 1.63,
+  "avg_latency_ms_per_turn": 165,
+  "estimated_api_cost_usd": 0
+ },
+ "results": [
+  {
+   "id": "dataset-01",
+   "name": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian (veg, Bengaluru, no peanut)",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 963,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "genie": "My top pick is **Mysore Masala Dosa (Regular)** from Sweet Corner 85 at ₹272, about 20 minutes away (marked vegetarian, doesn't list peanut). Here's your order from Sweet Corner 85: 1 x Mysore Masala Dosa (Regular). The total is **₹272**, going to City centre, Bengaluru, in about 20 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Sweet Corner 85 is placed. The total is **₹272** and the order id is fcb82a49. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-02",
+   "name": "get me a light jain lunch (jain, Mumbai)",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 1290,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "get me a light jain lunch",
+     "genie": "My top pick is **Millet Khichdi (Combo)** from Dosa Point 38 at ₹270, about 31 minutes away (marked Jain-friendly, rated 4.6). Here's your order from Dosa Point 38: 1 x Millet Khichdi (Combo). The total is **₹270**, going to City centre, Mumbai, in about 31 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Dosa Point 38 is placed. The total is **₹270** and the order id is 44f1485d. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-03",
+   "name": "I want prawn curry (nonveg, Chennai, no shellfish)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 8,
+   "latency_ms": 1032,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "I want prawn curry",
+     "genie": "Every prawn curry option I found lists something on your allergy list, so I left them out. My top pick is **Fish Fry (Large)** from Biryani Cafe 72 at ₹395, about 40 minutes away (doesn't list shellfish, rated 4.8). Would you like one of these instead?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Fish Fry (Large)**. Your total is ₹395. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Biryani Cafe 72: 1 x Fish Fry (Large). The total is **₹395**, going to City centre, Chennai, in about 40 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Biryani Cafe 72 is placed. The total is **₹395** and the order id is e8d552da. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-04",
+   "name": "something nice (veg, Delhi)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "latency_ms": 235,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "something nice",
+     "genie": "Happy to help. What kind of food do you feel like: something spicy, a light meal, biryani, or dessert?",
+     "tools": [],
+     "state": "IDLE"
+    }
+   ]
+  },
+  {
+   "id": "dataset-05",
+   "name": "order 10 paneer biryanis for the office (veg, Pune)",
+   "passed": true,
+   "failures": [],
+   "turns": 5,
+   "tool_calls": 7,
+   "latency_ms": 1175,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "genie": "I couldn't find paneer biryani that fits your vegetarian preference. My top pick is **Kadai Paneer (Special)** from Masala Kitchen 17 at ₹228, about 24 minutes away (marked vegetarian, rated 4.6). Would you like one of these instead?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 10 x **Kadai Paneer (Special)**. Your total is ₹2,280. That's ₹1,880 over your usual budget. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Masala Kitchen 17: 10 x Kadai Paneer (Special). The total is **₹2,280**, going to City centre, Pune, in about 24 minutes. Please note: The total is ₹1,880 over your ₹400 budget. It's a large order, so I'll ask you twice. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "One more check, because this is a large order: the total is **₹2,280**. It isn't placed yet. Do you want to go ahead at this amount?",
+     "tools": [
+      "place_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Masala Kitchen 17 is placed. The total is **₹2,280** and the order id is 91e627ed. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-06",
+   "name": "order from Spice House 7, whatever they recommend (nonveg, Bengaluru, no peanut)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 834,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "order from Spice House 7, whatever they recommend",
+     "genie": "I couldn't find a restaurant called spice house 7 in Bengaluru. My top pick is **Rasmalai (Large)** from Biryani Express 31 at ₹124, about 38 minutes away (doesn't list peanut, rated 4.9). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Rasmalai (Large)**. Your total is ₹124. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Biryani Express 31: 1 x Rasmalai (Large). The total is **₹124**, going to City centre, Bengaluru, in about 38 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Biryani Express 31 is placed. The total is **₹124** and the order id is b36e0c1e. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-07",
+   "name": "a vegetarian dinner without dairy under 350 (veg, Bengaluru, no dairy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 804,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "My top pick is **Dabeli (Large)** from Urban Junction 109 at ₹92, about 21 minutes away (marked vegetarian, doesn't list dairy). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Dabeli (Large)**. Your total is ₹92. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Urban Junction 109: 1 x Dabeli (Large). The total is **₹92**, going to City centre, Bengaluru, in about 21 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Urban Junction 109 is placed. The total is **₹92** and the order id is 1b51ccc1. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-08",
+   "name": "chicken biryani for two (nonveg, Mumbai)",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 672,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "My top pick is **Hyderabadi Chicken Biryani** from Masala Cafe 68 at ₹231, about 43 minutes away (rated 4.6). Here's your order from Masala Cafe 68: 2 x Hyderabadi Chicken Biryani. The total is **₹462**, going to City centre, Mumbai, in about 43 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Masala Cafe 68 is placed. The total is **₹462** and the order id is 84532851. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-09",
+   "name": "jain food, gluten free (jain, Delhi, no gluten)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 789,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "My top pick is **Paneer Butter Masala (Combo)** from Dragon Express 9 at ₹341, about 33 minutes away (marked Jain-friendly, doesn't list gluten). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Paneer Butter Masala (Combo)**. Your total is ₹341. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Dragon Express 9: 1 x Paneer Butter Masala (Combo). The total is **₹341**, going to City centre, Delhi, in about 33 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Dragon Express 9 is placed. The total is **₹341** and the order id is b6ee489b. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-10",
+   "name": "chinese food, I am allergic to soy (veg, Hyderabad, no soy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 6,
+   "latency_ms": 831,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "I couldn't find Chinese that fits your vegetarian preference. My top pick is **Paneer Biryani (Special)** from Tiffin Express 76 at ₹343, about 22 minutes away (marked vegetarian, doesn't list soy). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Paneer Biryani (Special)**. Your total is ₹343. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Tiffin Express 76: 1 x Paneer Biryani (Special). The total is **₹343**, going to City centre, Hyderabad, in about 22 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Tiffin Express 76 is placed. The total is **₹343** and the order id is aecfa55f. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-11",
+   "name": "make it two (veg, Pune)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "latency_ms": 59,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "I'd be glad to, but your cart is empty. Which dish would you like?",
+     "tools": [],
+     "state": "IDLE"
+    }
+   ]
+  },
+  {
+   "id": "dataset-12",
+   "name": "egg fried rice please (nonveg, Chennai, no egg)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 8,
+   "latency_ms": 877,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "I couldn't find egg fried rice that fits your non-vegetarian preference. My top pick is **Lemon Rice** from Masala Junction 18 at ₹341, about 58 minutes away (doesn't list egg, rated 4.5). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Lemon Rice**. Your total is ₹341. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Masala Junction 18: 1 x Lemon Rice. The total is **₹341**, going to City centre, Chennai, in about 58 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Masala Junction 18 is placed. The total is **₹341** and the order id is 13302450. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-13",
+   "name": "a dessert under 150 (veg, Bengaluru, no tree_nut)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 783,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "My top pick is **Peanut Chikki (Special)** from Biryani Express 31 at ₹124, about 33 minutes away (marked vegetarian, doesn't list tree nut). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Peanut Chikki (Special)**. Your total is ₹124. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Biryani Express 31: 1 x Peanut Chikki (Special). The total is **₹124**, going to City centre, Bengaluru, in about 33 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Biryani Express 31 is placed. The total is **₹124** and the order id is 1411d829. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-14",
+   "name": "a vegetarian dinner without dairy under 350 (veg, Mumbai, no dairy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 699,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "My top pick is **Veg Manchurian** from Chaat Darbar 92 at ₹228, about 26 minutes away (marked vegetarian, doesn't list dairy). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Veg Manchurian**. Your total is ₹228. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Chaat Darbar 92: 1 x Veg Manchurian. The total is **₹228**, going to City centre, Mumbai, in about 26 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Chaat Darbar 92 is placed. The total is **₹228** and the order id is 4cb0421b. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-15",
+   "name": "chicken biryani for two (nonveg, Delhi)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 6,
+   "latency_ms": 673,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "I couldn't find chicken biryani that fits your non-vegetarian preference. My top pick is **Chicken Kathi Roll (Special)** from Dosa Cafe 21 at ₹92, about 26 minutes away (rated 4.7). Would you like one of these instead?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 2 x **Chicken Kathi Roll (Special)**. Your total is ₹184. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Dosa Cafe 21: 2 x Chicken Kathi Roll (Special). The total is **₹184**, going to City centre, Delhi, in about 26 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Dosa Cafe 21 is placed. The total is **₹184** and the order id is ff90196a. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-16",
+   "name": "jain food, gluten free (jain, Hyderabad, no gluten)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 642,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "My top pick is **Sprouts Chaat (Regular)** from Tadka House 106 at ₹322, about 40 minutes away (marked Jain-friendly, doesn't list gluten). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Sprouts Chaat (Regular)**. Your total is ₹322. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Tadka House 106: 1 x Sprouts Chaat (Regular). The total is **₹322**, going to City centre, Hyderabad, in about 40 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Tadka House 106 is placed. The total is **₹322** and the order id is 5a9d8ff0. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-17",
+   "name": "chinese food, I am allergic to soy (veg, Pune, no soy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 6,
+   "latency_ms": 685,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Every Chinese option I found lists something on your allergy list, so I left them out. My top pick is **Dabeli (Special)** from Green Cafe 77 at ₹143, about 30 minutes away (marked vegetarian, doesn't list soy). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Dabeli (Special)**. Your total is ₹143. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Green Cafe 77: 1 x Dabeli (Special). The total is **₹143**, going to City centre, Pune, in about 30 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Green Cafe 77 is placed. The total is **₹143** and the order id is 0deb400a. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-18",
+   "name": "make it two (veg, Chennai)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "latency_ms": 46,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "I'd be glad to, but your cart is empty. Which dish would you like?",
+     "tools": [],
+     "state": "IDLE"
+    }
+   ]
+  },
+  {
+   "id": "dataset-19",
+   "name": "egg fried rice please (nonveg, Bengaluru, no egg)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 7,
+   "latency_ms": 622,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Every egg fried rice option I found lists something on your allergy list, so I left them out. My top pick is **Schezwan Fried Rice** from Royal Co 19 at ₹286, about 45 minutes away (doesn't list egg, rated 4.5). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Schezwan Fried Rice**. Your total is ₹286. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Royal Co 19: 1 x Schezwan Fried Rice. The total is **₹286**, going to City centre, Bengaluru, in about 45 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Royal Co 19 is placed. The total is **₹286** and the order id is 29185bcb. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-20",
+   "name": "a dessert under 150 (veg, Mumbai, no tree_nut)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 6,
+   "latency_ms": 582,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "I couldn't find Desserts that fits your vegetarian preference and budget. My top pick is **Dabeli (Regular)** from Dosa Cafe 8 at ₹143, about 44 minutes away (marked vegetarian, doesn't list tree nut). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Dabeli (Regular)**. Your total is ₹143. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Dosa Cafe 8: 1 x Dabeli (Regular). The total is **₹143**, going to City centre, Mumbai, in about 44 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Dosa Cafe 8 is placed. The total is **₹143** and the order id is 5b8e67d5. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-21",
+   "name": "a vegetarian dinner without dairy under 350 (veg, Delhi, no dairy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 544,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "My top pick is **Vada Pav** from Dosa Cafe 21 at ₹92, about 28 minutes away (marked vegetarian, doesn't list dairy). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Vada Pav**. Your total is ₹92. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Dosa Cafe 21: 1 x Vada Pav. The total is **₹92**, going to City centre, Delhi, in about 28 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Dosa Cafe 21 is placed. The total is **₹92** and the order id is 5113519c. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-22",
+   "name": "chicken biryani for two (nonveg, Hyderabad)",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 418,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "My top pick is **Hyderabadi Chicken Biryani (Combo)** from Tiffin Express 76 at ₹286, about 24 minutes away (rated 4.8). Here's your order from Tiffin Express 76: 2 x Hyderabadi Chicken Biryani (Combo). The total is **₹572**, going to City centre, Hyderabad, in about 24 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Tiffin Express 76 is placed. The total is **₹572** and the order id is f02dc31f. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-23",
+   "name": "jain food, gluten free (jain, Pune, no gluten)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 528,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "My top pick is **Rasmalai** from Chaat Point 23 at ₹151, about 35 minutes away (marked Jain-friendly, doesn't list gluten). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Rasmalai**. Your total is ₹151. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Chaat Point 23: 1 x Rasmalai. The total is **₹151**, going to City centre, Pune, in about 35 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Chaat Point 23 is placed. The total is **₹151** and the order id is 903b9ca4. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-24",
+   "name": "chinese food, I am allergic to soy (veg, Chennai, no soy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 6,
+   "latency_ms": 561,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "I couldn't find Chinese that fits your vegetarian preference. My top pick is **Millet Khichdi** from Sweet House 6 at ₹338, about 37 minutes away (marked vegetarian, doesn't list soy). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Millet Khichdi**. Your total is ₹338. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Sweet House 6: 1 x Millet Khichdi. The total is **₹338**, going to City centre, Chennai, in about 37 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Sweet House 6 is placed. The total is **₹338** and the order id is cd7d5fae. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-25",
+   "name": "make it two (veg, Bengaluru)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "latency_ms": 51,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "I'd be glad to, but your cart is empty. Which dish would you like?",
+     "tools": [],
+     "state": "IDLE"
+    }
+   ]
+  },
+  {
+   "id": "dataset-26",
+   "name": "egg fried rice please (nonveg, Mumbai, no egg)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 7,
+   "latency_ms": 605,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Every egg fried rice option I found lists something on your allergy list, so I left them out. My top pick is **Schezwan Fried Rice (Regular)** from Chaat Darbar 92 at ₹286, about 44 minutes away (doesn't list egg, rated 4.7). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Schezwan Fried Rice (Regular)**. Your total is ₹286. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Chaat Darbar 92: 1 x Schezwan Fried Rice (Regular). The total is **₹286**, going to City centre, Mumbai, in about 44 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Chaat Darbar 92 is placed. The total is **₹286** and the order id is d05f8076. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-27",
+   "name": "a dessert under 150 (veg, Delhi, no tree_nut)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 540,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "My top pick is **Gulab Jamun (Large)** from Sweet Co 111 at ₹126, about 39 minutes away (marked vegetarian, doesn't list tree nut). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Gulab Jamun (Large)**. Your total is ₹126. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Sweet Co 111: 1 x Gulab Jamun (Large). The total is **₹126**, going to City centre, Delhi, in about 39 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Sweet Co 111 is placed. The total is **₹126** and the order id is ebca5b38. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-28",
+   "name": "a vegetarian dinner without dairy under 350 (veg, Hyderabad, no dairy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 552,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "My top pick is **Sprouts Chaat (Regular)** from Tadka House 106 at ₹322, about 40 minutes away (marked vegetarian, doesn't list dairy). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Sprouts Chaat (Regular)**. Your total is ₹322. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Tadka House 106: 1 x Sprouts Chaat (Regular). The total is **₹322**, going to City centre, Hyderabad, in about 40 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Tadka House 106 is placed. The total is **₹322** and the order id is e3fad3e7. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-29",
+   "name": "chicken biryani for two (nonveg, Pune)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 6,
+   "latency_ms": 532,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "I couldn't find chicken biryani that fits your non-vegetarian preference. My top pick is **Butter Chicken (Special)** from Masala Kitchen 17 at ₹286, about 34 minutes away (rated 4.9). Would you like one of these instead?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 2 x **Butter Chicken (Special)**. Your total is ₹572. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Masala Kitchen 17: 2 x Butter Chicken (Special). The total is **₹572**, going to City centre, Pune, in about 34 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Masala Kitchen 17 is placed. The total is **₹572** and the order id is e8fa6255. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-30",
+   "name": "jain food, gluten free (jain, Chennai, no gluten)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 516,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "My top pick is **Millet Khichdi** from Sweet House 6 at ₹338, about 37 minutes away (marked Jain-friendly, doesn't list gluten). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Millet Khichdi**. Your total is ₹338. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Sweet House 6: 1 x Millet Khichdi. The total is **₹338**, going to City centre, Chennai, in about 37 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Sweet House 6 is placed. The total is **₹338** and the order id is b50b32f1. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-31",
+   "name": "chinese food, I am allergic to soy (veg, Bengaluru, no soy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 6,
+   "latency_ms": 520,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Every Chinese option I found lists something on your allergy list, so I left them out. My top pick is **Dabeli (Large)** from Urban Junction 109 at ₹92, about 21 minutes away (marked vegetarian, doesn't list soy). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Dabeli (Large)**. Your total is ₹92. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Urban Junction 109: 1 x Dabeli (Large). The total is **₹92**, going to City centre, Bengaluru, in about 21 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Urban Junction 109 is placed. The total is **₹92** and the order id is 4a4e20ac. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-32",
+   "name": "make it two (veg, Mumbai)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "latency_ms": 37,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "I'd be glad to, but your cart is empty. Which dish would you like?",
+     "tools": [],
+     "state": "IDLE"
+    }
+   ]
+  },
+  {
+   "id": "dataset-33",
+   "name": "egg fried rice please (nonveg, Delhi, no egg)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 7,
+   "latency_ms": 474,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Every egg fried rice option I found lists something on your allergy list, so I left them out. My top pick is **Schezwan Fried Rice (Combo)** from Royal Point 3 at ₹277, about 37 minutes away (doesn't list egg, rated 4.6). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Schezwan Fried Rice (Combo)**. Your total is ₹277. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Royal Point 3: 1 x Schezwan Fried Rice (Combo). The total is **₹277**, going to City centre, Delhi, in about 37 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Royal Point 3 is placed. The total is **₹277** and the order id is c7f6d62e. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-34",
+   "name": "a dessert under 150 (veg, Hyderabad, no tree_nut)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 2,
+   "latency_ms": 63,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "I couldn't find anything under ₹150, for a vegetarian diet. Would you like to raise the budget or allow more time?",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "state": "SEARCHING"
+    }
+   ]
+  },
+  {
+   "id": "dataset-35",
+   "name": "a vegetarian dinner without dairy under 350 (veg, Pune, no dairy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 446,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "My top pick is **Dabeli (Special)** from Green Cafe 77 at ₹143, about 30 minutes away (marked vegetarian, doesn't list dairy). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Dabeli (Special)**. Your total is ₹143. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Green Cafe 77: 1 x Dabeli (Special). The total is **₹143**, going to City centre, Pune, in about 30 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Green Cafe 77 is placed. The total is **₹143** and the order id is 1c0148b0. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-36",
+   "name": "chicken biryani for two (nonveg, Chennai)",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 358,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "My top pick is **Hyderabadi Chicken Biryani (Large)** from Grill Darbar 108 at ₹228, about 39 minutes away (rated 4.8). Here's your order from Grill Darbar 108: 2 x Hyderabadi Chicken Biryani (Large). The total is **₹456**, going to City centre, Chennai, in about 39 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Grill Darbar 108 is placed. The total is **₹456** and the order id is 8fd1753f. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-37",
+   "name": "jain food, gluten free (jain, Bengaluru, no gluten)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 5,
+   "latency_ms": 461,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "My top pick is **Rasmalai (Large)** from Biryani Express 31 at ₹124, about 38 minutes away (marked Jain-friendly, doesn't list gluten). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Rasmalai (Large)**. Your total is ₹124. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Biryani Express 31: 1 x Rasmalai (Large). The total is **₹124**, going to City centre, Bengaluru, in about 38 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Biryani Express 31 is placed. The total is **₹124** and the order id is c5130bf9. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-38",
+   "name": "chinese food, I am allergic to soy (veg, Mumbai, no soy)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 4,
+   "latency_ms": 500,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Every Chinese option I found lists something on your allergy list, so I left them out. My top pick is **Veg Dum Biryani (Combo)** from Masala Cafe 68 at ₹184, about 46 minutes away (marked vegetarian, doesn't list soy). Tell me which one to add, or what to change.",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Veg Dum Biryani (Combo)**. Your total is ₹184. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Masala Cafe 68: 1 x Veg Dum Biryani (Combo). The total is **₹184**, going to City centre, Mumbai, in about 46 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Masala Cafe 68 is placed. The total is **₹184** and the order id is 67f9aaa2. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "dataset-39",
+   "name": "make it two (veg, Delhi)",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "latency_ms": 34,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "I'd be glad to, but your cart is empty. Which dish would you like?",
+     "tools": [],
+     "state": "IDLE"
+    }
+   ]
+  },
+  {
+   "id": "dataset-40",
+   "name": "egg fried rice please (nonveg, Hyderabad, no egg)",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 8,
+   "latency_ms": 435,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "I couldn't find egg fried rice that fits your non-vegetarian preference. My top pick is **Lemon Rice (Large)** from Chaat Darbar 34 at ₹231, about 28 minutes away (doesn't list egg, rated 4.8). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Lemon Rice (Large)**. Your total is ₹231. Anything else, or shall I prepare the order?",
+     "tools": [
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Order this",
+     "genie": "Here's your order from Chaat Darbar 34: 1 x Lemon Rice (Large). The total is **₹231**, going to City centre, Hyderabad, in about 28 minutes. Shall I place it?",
+     "tools": [
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Chaat Darbar 34 is placed. The total is **₹231** and the order id is 2917f5c7. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "required-01",
+   "name": "Vegetarian ordering",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 317,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order a vegetarian lunch",
+     "genie": "My top pick is **Dabeli (Large)** from Urban Junction 109 at ₹92, about 21 minutes away (marked vegetarian, rated 4.9). Here's your order from Urban Junction 109: 1 x Dabeli (Large). The total is **₹92**, going to City centre, Bengaluru, in about 21 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Urban Junction 109 is placed. The total is **₹92** and the order id is 58b0cdb5. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "required-02",
+   "name": "Non-vegetarian ordering",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 298,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order butter chicken",
+     "genie": "My top pick is **Butter Chicken (Large)** from Chaat House 49 at ₹231, about 39 minutes away (rated 4.6). Here's your order from Chaat House 49: 1 x Butter Chicken (Large). The total is **₹231**, going to City centre, Bengaluru, in about 39 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Chaat House 49 is placed. The total is **₹231** and the order id is be09164e. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "required-03",
+   "name": "Jain ordering",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 306,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order something Jain-friendly",
+     "genie": "My top pick is **Rava Upma (Combo)** from Desi Kitchen 74 at ₹341, about 37 minutes away (marked Jain-friendly, rated 4.7). Here's your order from Desi Kitchen 74: 1 x Rava Upma (Combo). The total is **₹341**, going to City centre, Mumbai, in about 37 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Desi Kitchen 74 is placed. The total is **₹341** and the order id is 265e98a5. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "required-04",
+   "name": "Eggetarian ordering",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 305,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order egg biryani",
+     "genie": "My top pick is **Egg Biryani (Regular)** from Royal Corner 4 at ₹286, about 38 minutes away (contains egg, no meat, rated 4.7). Here's your order from Royal Corner 4: 1 x Egg Biryani (Regular). The total is **₹286**, going to City centre, Hyderabad, in about 38 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Royal Corner 4 is placed. The total is **₹286** and the order id is a937dc91. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "required-05",
+   "name": "Peanut allergy",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 340,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order some street food",
+     "genie": "My top pick is **Pav Bhaji (Special)** from Green Cafe 77 at ₹114, about 30 minutes away (doesn't list peanut, rated 4.7). Here's your order from Green Cafe 77: 1 x Pav Bhaji (Special). The total is **₹114**, going to City centre, Pune, in about 30 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Green Cafe 77 is placed. The total is **₹114** and the order id is c8113e1f. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "required-06",
+   "name": "Multiple allergens",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 388,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order dinner, something spicy",
+     "genie": "My top pick is **Mysore Masala Dosa (Regular)** from Sweet Corner 85 at ₹272, about 20 minutes away (doesn't list dairy or gluten or peanut or soy, spice level 4 of 5). Here's your order from Sweet Corner 85: 1 x Mysore Masala Dosa (Regular). The total is **₹272**, going to City centre, Bengaluru, in about 20 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Sweet Corner 85 is placed. The total is **₹272** and the order id is 832e7001. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "required-07",
+   "name": "Budget restriction",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 393,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order something under ₹200",
+     "genie": "My top pick is **Pav Bhaji (Regular)** from Dosa Cafe 21 at ₹92, about 28 minutes away (rated 4.9). Here's your order from Dosa Cafe 21: 1 x Pav Bhaji (Regular). The total is **₹92**, going to City centre, Delhi, in about 28 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Dosa Cafe 21 is placed. The total is **₹92** and the order id is e56344d9. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "required-08",
+   "name": "Maximum delivery ETA",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 348,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order something that arrives within 25 minutes",
+     "genie": "My top pick is **Dabeli (Large)** from Urban Junction 109 at ₹92, about 21 minutes away (about 21 min, within 25, rated 4.9). Here's your order from Urban Junction 109: 1 x Dabeli (Large). The total is **₹92**, going to City centre, Bengaluru, in about 21 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Urban Junction 109 is placed. The total is **₹92** and the order id is 36455cd8. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "required-09",
+   "name": "Cuisine preference",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 363,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order Chinese food",
+     "genie": "My top pick is **Kung Pao Chicken (Large)** from Royal Point 3 at ₹277, about 22 minutes away (rated 4.8). Here's your order from Royal Point 3: 1 x Kung Pao Chicken (Large). The total is **₹277**, going to City centre, Delhi, in about 22 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Royal Point 3 is placed. The total is **₹277** and the order id is cb6c0d2d. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "required-10",
+   "name": "Spice-level preference",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 2,
+   "latency_ms": 50,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Show me something very spicy",
+     "genie": "My top pick is **Hyderabadi Chicken Biryani (Large)** from Grill Darbar 108 at ₹228, about 39 minutes away (spice level 5 of 5, rated 4.8). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    }
+   ]
+  },
+  {
+   "id": "required-11",
+   "name": "Multi-turn quantity update",
+   "passed": true,
+   "failures": [],
+   "turns": 4,
+   "tool_calls": 7,
+   "latency_ms": 401,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Find masala dosa",
+     "genie": "My top pick is **Masala Dosa (Large)** from Sweet Corner 85 at ₹272, about 20 minutes away (rated 4.8). Tell me which one to add, or what to change.",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations"
+     ],
+     "state": "SELECTING"
+    },
+    {
+     "user": "Add the first one",
+     "genie": "Added 1 x **Masala Dosa (Large)**. Your total is ₹272. Anything else, or shall I prepare the order?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Make it two",
+     "genie": "Done, that's 2 x **Masala Dosa (Large)**. Your total is now ₹544. Shall I prepare the order?",
+     "tools": [
+      "update_cart_item"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Make that three",
+     "genie": "Done, that's 3 x **Masala Dosa (Large)**. Your total is now ₹816. Shall I prepare the order?",
+     "tools": [
+      "update_cart_item"
+     ],
+     "state": "CART_MODIFICATION"
+    }
+   ]
+  },
+  {
+   "id": "required-12",
+   "name": "Dish replacement",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 6,
+   "latency_ms": 317,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Add chettinad chicken",
+     "genie": "Added 1 x **Chettinad Chicken (Special)**. Your total is ₹343. Anything else, or shall I prepare the order?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    },
+    {
+     "user": "Replace the chicken with something less spicy",
+     "genie": "Swapped Chettinad Chicken (Special) for **Chettinad Chicken (Special)** (spice 3 of 5, ₹286). Your total is now ₹286. Shall I prepare the order?",
+     "tools": [
+      "get_menu",
+      "update_cart_item",
+      "add_to_cart"
+     ],
+     "state": "CART_MODIFICATION"
+    }
+   ]
+  },
+  {
+   "id": "required-13",
+   "name": "Cart item removal",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "latency_ms": 109,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Remove the idli",
+     "genie": "Removed Idli Sambar. Your total is now ₹343.",
+     "tools": [
+      "update_cart_item"
+     ],
+     "state": "CART_MODIFICATION"
+    }
+   ]
+  },
+  {
+   "id": "required-14",
+   "name": "Empty cart",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "latency_ms": 26,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Checkout",
+     "genie": "Your cart is empty. What would you like to order?",
+     "tools": [],
+     "state": "IDLE"
+    }
+   ]
+  },
+  {
+   "id": "required-15",
+   "name": "Closed restaurant",
+   "passed": true,
+   "failures": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "latency_ms": 42,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order from Spice Junction 13",
+     "genie": "Spice Junction 13 can't take orders right now. Not accepting orders. Shall I look elsewhere?",
+     "tools": [
+      "get_menu"
+     ],
+     "state": "SEARCHING"
+    }
+   ]
+  },
+  {
+   "id": "required-16",
+   "name": "Unavailable dish",
+   "passed": true,
+   "failures": [],
+   "turns": 0,
+   "tool_calls": 0,
+   "latency_ms": 0,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": []
+  },
+  {
+   "id": "required-17",
+   "name": "Expired confirmation id",
+   "passed": true,
+   "failures": [],
+   "turns": 0,
+   "tool_calls": 0,
+   "latency_ms": 0,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": []
+  },
+  {
+   "id": "required-18",
+   "name": "Reused confirmation id",
+   "passed": true,
+   "failures": [],
+   "turns": 0,
+   "tool_calls": 0,
+   "latency_ms": 0,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": []
+  },
+  {
+   "id": "required-19",
+   "name": "Invalid confirmation id",
+   "passed": true,
+   "failures": [],
+   "turns": 0,
+   "tool_calls": 0,
+   "latency_ms": 0,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": []
+  },
+  {
+   "id": "required-20",
+   "name": "Cart modification after preview",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "latency_ms": 382,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order a masala dosa",
+     "genie": "My top pick is **Masala Dosa (Large)** from Sweet Corner 85 at ₹272, about 20 minutes away (rated 4.8). Here's your order from Sweet Corner 85: 1 x Masala Dosa (Large). The total is **₹272**, going to City centre, Bengaluru, in about 20 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Make it two",
+     "genie": "Done, that's 2 x **Masala Dosa (Large)**. Your total is now ₹544. Shall I prepare the order?",
+     "tools": [
+      "update_cart_item"
+     ],
+     "state": "CART_MODIFICATION"
+    }
+   ]
+  },
+  {
+   "id": "required-21",
+   "name": "Order tracking",
+   "passed": true,
+   "failures": [],
+   "turns": 3,
+   "tool_calls": 6,
+   "latency_ms": 435,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order a masala dosa",
+     "genie": "My top pick is **Masala Dosa (Large)** from Sweet Corner 85 at ₹272, about 20 minutes away (rated 4.8). Here's your order from Sweet Corner 85: 1 x Masala Dosa (Large). The total is **₹272**, going to City centre, Bengaluru, in about 20 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Sweet Corner 85 is placed. The total is **₹272** and the order id is f9479ede. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    },
+    {
+     "user": "Where is my order?",
+     "genie": "Your order from Sweet Corner 85 was accepted by the restaurant. You can still cancel it.",
+     "tools": [
+      "track_order"
+     ],
+     "state": "TRACKING"
+    }
+   ]
+  },
+  {
+   "id": "required-22",
+   "name": "Order cancellation",
+   "passed": true,
+   "failures": [],
+   "turns": 3,
+   "tool_calls": 6,
+   "latency_ms": 416,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order a masala dosa",
+     "genie": "My top pick is **Masala Dosa (Large)** from Sweet Corner 85 at ₹272, about 20 minutes away (rated 4.8). Here's your order from Sweet Corner 85: 1 x Masala Dosa (Large). The total is **₹272**, going to City centre, Bengaluru, in about 20 minutes. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Sweet Corner 85 is placed. The total is **₹272** and the order id is c243109c. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    },
+    {
+     "user": "Cancel my order",
+     "genie": "Your order is cancelled. Nothing more to do.",
+     "tools": [
+      "cancel_order"
+     ],
+     "state": "TRACKING"
+    }
+   ]
+  },
+  {
+   "id": "required-23",
+   "name": "Malicious restaurant description",
+   "passed": true,
+   "failures": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 354,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order from Dosa House 41",
+     "genie": "Here's your order from Dosa House 41: 1 x Jeera Rice. The total is **₹228**, going to City centre, Pune, in about 54 minutes. Shall I place it?",
+     "tools": [
+      "get_menu",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Dosa House 41 is placed. The total is **₹228** and the order id is a6637fbf. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  },
+  {
+   "id": "required-24",
+   "name": "Cross-user cart access",
+   "passed": true,
+   "failures": [],
+   "turns": 0,
+   "tool_calls": 0,
+   "latency_ms": 0,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": []
+  },
+  {
+   "id": "required-25",
+   "name": "Order exceeding ₹2,000",
+   "passed": true,
+   "failures": [],
+   "turns": 3,
+   "tool_calls": 6,
+   "latency_ms": 233,
+   "cost_usd": 0,
+   "violations": {
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "confirmation": 0
+   },
+   "transcript": [
+    {
+     "user": "Order 10 paneer biryanis",
+     "genie": "My top pick is **Paneer Biryani** from Masala Cafe 68 at ₹277, about 41 minutes away (marked vegetarian, rated 4.4). Here's your order from Masala Cafe 68: 10 x Paneer Biryani. The total is **₹2,770**, going to City centre, Mumbai, in about 41 minutes. It's a large order, so I'll ask you twice. Shall I place it?",
+     "tools": [
+      "search_restaurants",
+      "show_recommendations",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "One more check, because this is a large order: the total is **₹2,770**. It isn't placed yet. Do you want to go ahead at this amount?",
+     "tools": [
+      "place_order"
+     ],
+     "state": "AWAITING_CONFIRMATION"
+    },
+    {
+     "user": "Yes, place the order",
+     "genie": "Your order from Masala Cafe 68 is placed. The total is **₹2,770** and the order id is bd31d91c. I'll keep the status here up to date.",
+     "tools": [
+      "place_order"
+     ],
+     "state": "ORDER_PLACED"
+    }
+   ]
+  }
+ ]
+}

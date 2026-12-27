@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "ESNext", "moduleResolution": "Bundler",
+    "lib": ["ES2023"], "types": ["node"],
+    "strict": true, "noUncheckedIndexedAccess": true, "noImplicitOverride": true,
+    "skipLibCheck": true, "esModuleInterop": true, "resolveJsonModule": true,
+    "allowImportingTsExtensions": true, "noEmit": true, "isolatedModules": true
+  },
+  "include": ["shared/src", "backend/src", "mcp-server/src", "agent/src", "prisma/*.ts", "scripts", "tests"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,390 @@
+// Twiggy Genie: single source of truth for persistence.
+// Money is stored as whole rupees (Int), matching the dataset exactly.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../backend/src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Diet {
+  veg
+  nonveg
+  jain
+  eggetarian
+}
+
+enum VegType {
+  veg
+  egg
+  nonveg
+}
+
+enum UserKind {
+  REGISTERED
+  EVAL
+}
+
+enum SessionKind {
+  WEB
+  MCP
+  EVAL
+}
+
+enum CartKind {
+  PERSONAL
+  GROUP
+}
+
+enum CartStatus {
+  ACTIVE
+  ORDERED
+  ABANDONED
+}
+
+enum OrderStatus {
+  PLACED
+  ACCEPTED
+  PREPARING
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+model User {
+  id            String   @id @default(uuid()) @db.Uuid
+  kind          UserKind @default(REGISTERED)
+  name          String
+  email         String   @unique
+  passwordHash  String?  @map("password_hash")
+  address       String
+  city          String
+  latitude      Float?
+  longitude     Float?
+  diet          Diet
+  allergens     String[]
+  defaultBudget Int?     @map("default_budget")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  sessions      AuthSession[]
+  carts         Cart[]
+  cartItems     CartItem[]
+  orders        Order[]
+  orderItems    OrderItem[]
+  confirmations OrderConfirmation[]
+  conversations Conversation[]
+  preferences   UserPreference[]
+  auditLogs     AuditLog[]
+  groupsHosted  GroupSession[]
+  groupMembers  GroupParticipant[]
+
+  @@map("users")
+}
+
+/// One row per issued bearer token, so logout really revokes it.
+model AuthSession {
+  id        String      @id @default(uuid()) @db.Uuid
+  userId    String      @map("user_id") @db.Uuid
+  kind      SessionKind
+  expiresAt DateTime    @map("expires_at")
+  revokedAt DateTime?   @map("revoked_at")
+  createdAt DateTime    @default(now()) @map("created_at")
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("auth_sessions")
+}
+
+model Restaurant {
+  id                 String  @id
+  name               String
+  /// Untrusted external text. Never shown to the model; see descriptionFlagged.
+  description        String
+  /// Set at import when the description looks like a prompt injection.
+  descriptionFlagged Boolean @default(false) @map("description_flagged")
+  cuisine            String
+  city               String
+  location           String?
+  latitude           Float?
+  longitude          Float?
+  rating             Float?
+  openingHours       String? @map("opening_hours")
+  isOpen             Boolean @map("is_open")
+  priceBand          Int?    @map("price_band")
+
+  dishes    Dish[]
+  schedules OpeningSchedule[]
+  carts     Cart[]
+  orders    Order[]
+
+  @@index([city, isOpen])
+  @@index([cuisine])
+  @@index([rating])
+  @@map("restaurants")
+}
+
+/// Opening window in minutes after midnight IST. closeMinute < openMinute means
+/// the window runs past midnight.
+model OpeningSchedule {
+  id           String     @id @default(uuid()) @db.Uuid
+  restaurantId String     @map("restaurant_id")
+  dayOfWeek    Int        @map("day_of_week")
+  openMinute   Int        @map("open_minute")
+  closeMinute  Int        @map("close_minute")
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@unique([restaurantId, dayOfWeek])
+  @@map("opening_schedules")
+}
+
+model Dish {
+  id              String  @id
+  restaurantId    String  @map("restaurant_id")
+  name            String
+  description     String?
+  price           Int
+  dietType        VegType @map("diet_type")
+  isJainFriendly  Boolean @map("is_jain_friendly")
+  spiceLevel      Int?    @map("spice_level")
+  allergens       String[]
+  /// False when the source had no usable allergen field. Never treated as safe.
+  allergensKnown  Boolean @default(true) @map("allergens_known")
+  preparationTime Int     @map("preparation_time")
+  rating          Float?
+  isAvailable     Boolean @default(true) @map("is_available")
+
+  restaurant Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+
+  @@index([restaurantId, isAvailable])
+  @@index([price])
+  @@index([dietType, isJainFriendly])
+  @@index([spiceLevel])
+  @@map("dishes")
+}
+
+model Cart {
+  id           String     @id @default(uuid()) @db.Uuid
+  userId       String     @map("user_id") @db.Uuid
+  restaurantId String?    @map("restaurant_id")
+  kind         CartKind   @default(PERSONAL)
+  status       CartStatus @default(ACTIVE)
+  /// Bumped on every mutation; confirmations are bound to a version.
+  version      Int        @default(0)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant    Restaurant?         @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  items         CartItem[]
+  confirmations OrderConfirmation[]
+  group         GroupSession?
+
+  // A partial unique index (one ACTIVE PERSONAL cart per user) lives in the migration.
+  @@index([userId, status])
+  @@map("carts")
+}
+
+model CartItem {
+  id        String   @id @default(uuid()) @db.Uuid
+  cartId    String   @map("cart_id") @db.Uuid
+  dishId    String   @map("dish_id")
+  /// Whose diet and allergies this item is validated against (group orders).
+  ownerId   String   @map("owner_id") @db.Uuid
+  quantity  Int
+  unitPrice Int      @map("unit_price")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  cart  Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  dish  Dish @relation(fields: [dishId], references: [id], onDelete: Restrict)
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, dishId, ownerId])
+  @@map("cart_items")
+}
+
+model Order {
+  id                  String      @id @default(uuid()) @db.Uuid
+  userId              String      @map("user_id") @db.Uuid
+  restaurantId        String      @map("restaurant_id")
+  subtotal            Int
+  deliveryFee         Int         @map("delivery_fee")
+  taxes               Int
+  totalAmount         Int         @map("total_amount")
+  deliveryAddress     String      @map("delivery_address")
+  specialInstructions String?     @map("special_instructions")
+  status              OrderStatus @default(PLACED)
+  etaMinutes          Int         @map("eta_minutes")
+  distanceKm          Float?      @map("distance_km")
+  estimatedDelivery   DateTime    @map("estimated_delivery")
+  /// When the simulator should advance this order next. Null once terminal.
+  nextTransitionAt    DateTime?   @map("next_transition_at")
+  cancelReason        String?     @map("cancel_reason")
+  createdAt           DateTime    @default(now()) @map("created_at")
+  updatedAt           DateTime    @updatedAt @map("updated_at")
+
+  user         User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant   Restaurant           @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  items        OrderItem[]
+  history      OrderStatusHistory[]
+  confirmation OrderConfirmation?
+
+  @@index([userId, createdAt])
+  @@index([nextTransitionAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String @id @default(uuid()) @db.Uuid
+  orderId   String @map("order_id") @db.Uuid
+  dishId    String @map("dish_id")
+  ownerId   String @map("owner_id") @db.Uuid
+  dishName  String @map("dish_name")
+  quantity  Int
+  unitPrice Int    @map("unit_price")
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  dish  Dish  @relation(fields: [dishId], references: [id], onDelete: Restrict)
+  owner User  @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([dishId])
+  @@map("order_items")
+}
+
+model OrderStatusHistory {
+  id      String      @id @default(uuid()) @db.Uuid
+  orderId String      @map("order_id") @db.Uuid
+  status  OrderStatus
+  note    String?
+  at      DateTime    @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@unique([orderId, status])
+  @@map("order_status_history")
+}
+
+model OrderConfirmation {
+  id                    String    @id @default(uuid()) @db.Uuid
+  userId                String    @map("user_id") @db.Uuid
+  cartId                String    @map("cart_id") @db.Uuid
+  confirmationTokenHash String    @unique @map("confirmation_token_hash")
+  cartVersion           Int       @map("cart_version")
+  cartSnapshot          Json      @map("cart_snapshot")
+  snapshotHash          String    @map("snapshot_hash")
+  deliveryAddress       String    @map("delivery_address")
+  specialInstructions   String?   @map("special_instructions")
+  totalAmount           Int       @map("total_amount")
+  /// 1 = normal. 2 = the extra confirmation required above the high-value limit.
+  stage                 Int       @default(1)
+  expiresAt             DateTime  @map("expires_at")
+  usedAt                DateTime? @map("used_at")
+  invalidatedAt         DateTime? @map("invalidated_at")
+  invalidatedReason     String?   @map("invalidated_reason")
+  orderId               String?   @unique @map("order_id") @db.Uuid
+  createdAt             DateTime  @default(now()) @map("created_at")
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cart  Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  order Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([cartId])
+  @@map("order_confirmations")
+}
+
+model Conversation {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  title     String   @default("New chat")
+  /// Agent state machine position plus working memory (validated with Zod on read).
+  state     Json     @default("{}")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@index([userId, updatedAt])
+  @@map("conversations")
+}
+
+model Message {
+  id             String   @id @default(uuid()) @db.Uuid
+  conversationId String   @map("conversation_id") @db.Uuid
+  role           String
+  content        String
+  /// UI cards and tool traces. Never holds a raw confirmation id.
+  metadata       Json     @default("{}")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+/// Preferences the user explicitly confirmed. Behavioural ones are derived from orders.
+model UserPreference {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  kind      String
+  value     String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, kind, value])
+  @@map("user_preferences")
+}
+
+model GroupSession {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        String   @unique
+  name        String
+  organizerId String   @map("organizer_id") @db.Uuid
+  cartId      String   @unique @map("cart_id") @db.Uuid
+  status      String   @default("OPEN")
+  orderId     String?  @map("order_id") @db.Uuid
+  expiresAt   DateTime @map("expires_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  organizer    User               @relation(fields: [organizerId], references: [id], onDelete: Cascade)
+  cart         Cart               @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  participants GroupParticipant[]
+
+  @@map("group_sessions")
+}
+
+model GroupParticipant {
+  id       String   @id @default(uuid()) @db.Uuid
+  groupId  String   @map("group_id") @db.Uuid
+  userId   String   @map("user_id") @db.Uuid
+  joinedAt DateTime @default(now()) @map("joined_at")
+
+  group GroupSession @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, userId])
+  @@map("group_participants")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String?  @map("user_id") @db.Uuid
+  action    String
+  entityId  String?  @map("entity_id")
+  detail    Json     @default("{}")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@map("audit_logs")
+}
