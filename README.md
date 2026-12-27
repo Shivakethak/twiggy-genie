@@ -227,7 +227,7 @@ The tests start their own temporary PostgreSQL. Results from 27 December 2026, o
 | Check | Result |
 |---|---|
 | Unit tests | 115 of 115 passed |
-| Agent tests, including hostile-model tests and mock model APIs | 34 of 34 passed |
+| Agent tests, including hostile-model tests and mock model APIs | 35 of 35 passed |
 | API, integration and MCP tests | 63 of 63 passed |
 | Scenarios, rules engine | 65 of 65 passed (the 40 dataset intents and 25 required cases) |
 | Diet, allergy, budget and confirmation violations in scenarios | 0 |

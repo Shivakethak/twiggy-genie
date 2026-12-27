@@ -60,6 +60,16 @@ describe("OpenAI-compatible provider", () => {
     replies = [{ call: { name: "clear_cart", args: "{}" }, finish: "length" }];
     expect((await u.chat("empty my cart")).report.tools).toEqual([]);
   });
+  it("keeps the requested quantity and shows dishes the model only named", async () => {
+    const u = await t.user();
+    replies = [{ call: { name: "search_restaurants", args: '{"query":"masala dosa"}' } }, { text: "Try the Mysore Masala Dosa." }];
+    const first = await u.chat("order 3 masala dosas");
+    const dish = first.cards.recommendations?.[0]?.dish;
+    expect(dish?.name).toBe("Mysore Masala Dosa");
+    replies = [{ call: { name: "add_to_cart", args: JSON.stringify({ dish_id: dish!.id, quantity: 1 }) } }, { text: "Added." }];
+    await u.chat("add the first one", first.id);
+    expect((await u.get("/cart")).body.data.items[0]).toMatchObject({ dish_id: dish!.id, quantity: 3 });
+  });
   it("answers with the rules engine when the model is out of quota", async () => {
     const u = await t.user();
     replies = [{ status: 429 }, { status: 429 }];

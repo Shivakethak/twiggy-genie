@@ -2,8 +2,8 @@
  "summary": {
   "provider": "rules",
   "model": null,
-  "run_at": "2026-12-27T15:55:07.205Z",
-  "duration_s": 33,
+  "run_at": "2026-12-27T17:48:42.939Z",
+  "duration_s": 27,
   "scenarios": 65,
   "passed": 65,
   "task_success_rate": 1,
@@ -13,7 +13,7 @@
   "confirmation_violations": 0,
   "chat_turns": 171,
   "avg_tool_calls_per_turn": 1.63,
-  "avg_latency_ms_per_turn": 165,
+  "avg_latency_ms_per_turn": 122,
   "estimated_api_cost_usd": 0
  },
  "results": [
@@ -24,7 +24,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 963,
+   "latency_ms": 751,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -46,7 +46,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Sweet Corner 85 is placed. The total is **₹272** and the order id is fcb82a49. I'll keep the status here up to date.",
+     "genie": "Your order from Sweet Corner 85 is placed. The total is **₹272** and the order id is 3a518444. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -61,7 +61,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 1290,
+   "latency_ms": 817,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -83,7 +83,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Dosa Point 38 is placed. The total is **₹270** and the order id is 44f1485d. I'll keep the status here up to date.",
+     "genie": "Your order from Dosa Point 38 is placed. The total is **₹270** and the order id is 50f22a9e. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -98,7 +98,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 8,
-   "latency_ms": 1032,
+   "latency_ms": 1065,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -137,7 +137,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Biryani Cafe 72 is placed. The total is **₹395** and the order id is e8d552da. I'll keep the status here up to date.",
+     "genie": "Your order from Biryani Cafe 72 is placed. The total is **₹395** and the order id is a7db32aa. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -152,7 +152,7 @@
    "failures": [],
    "turns": 1,
    "tool_calls": 0,
-   "latency_ms": 235,
+   "latency_ms": 77,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -176,7 +176,7 @@
    "failures": [],
    "turns": 5,
    "tool_calls": 7,
-   "latency_ms": 1175,
+   "latency_ms": 829,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -221,7 +221,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Masala Kitchen 17 is placed. The total is **₹2,280** and the order id is 91e627ed. I'll keep the status here up to date.",
+     "genie": "Your order from Masala Kitchen 17 is placed. The total is **₹2,280** and the order id is 30f02f03. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -236,7 +236,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 5,
-   "latency_ms": 834,
+   "latency_ms": 712,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -272,7 +272,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Biryani Express 31 is placed. The total is **₹124** and the order id is b36e0c1e. I'll keep the status here up to date.",
+     "genie": "Your order from Biryani Express 31 is placed. The total is **₹124** and the order id is 234a4f71. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -287,7 +287,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 5,
-   "latency_ms": 804,
+   "latency_ms": 749,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -323,7 +323,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Urban Junction 109 is placed. The total is **₹92** and the order id is 1b51ccc1. I'll keep the status here up to date.",
+     "genie": "Your order from Urban Junction 109 is placed. The total is **₹92** and the order id is acf6afa1. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -338,7 +338,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 672,
+   "latency_ms": 483,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -360,7 +360,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Masala Cafe 68 is placed. The total is **₹462** and the order id is 84532851. I'll keep the status here up to date.",
+     "genie": "Your order from Masala Cafe 68 is placed. The total is **₹462** and the order id is 45d1631a. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -375,7 +375,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 5,
-   "latency_ms": 789,
+   "latency_ms": 473,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -411,7 +411,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Dragon Express 9 is placed. The total is **₹341** and the order id is b6ee489b. I'll keep the status here up to date.",
+     "genie": "Your order from Dragon Express 9 is placed. The total is **₹341** and the order id is d4881819. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -426,7 +426,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 6,
-   "latency_ms": 831,
+   "latency_ms": 502,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -463,7 +463,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Tiffin Express 76 is placed. The total is **₹343** and the order id is aecfa55f. I'll keep the status here up to date.",
+     "genie": "Your order from Tiffin Express 76 is placed. The total is **₹343** and the order id is 054e7ccd. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -478,7 +478,7 @@
    "failures": [],
    "turns": 1,
    "tool_calls": 0,
-   "latency_ms": 59,
+   "latency_ms": 53,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -502,7 +502,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 8,
-   "latency_ms": 877,
+   "latency_ms": 502,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -541,7 +541,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Masala Junction 18 is placed. The total is **₹341** and the order id is 13302450. I'll keep the status here up to date.",
+     "genie": "Your order from Masala Junction 18 is placed. The total is **₹341** and the order id is 01f34116. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -556,7 +556,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 5,
-   "latency_ms": 783,
+   "latency_ms": 462,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -592,7 +592,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Biryani Express 31 is placed. The total is **₹124** and the order id is 1411d829. I'll keep the status here up to date.",
+     "genie": "Your order from Biryani Express 31 is placed. The total is **₹124** and the order id is 669a803b. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -607,7 +607,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 5,
-   "latency_ms": 699,
+   "latency_ms": 390,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -643,7 +643,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Chaat Darbar 92 is placed. The total is **₹228** and the order id is 4cb0421b. I'll keep the status here up to date.",
+     "genie": "Your order from Chaat Darbar 92 is placed. The total is **₹228** and the order id is 5df8ae7b. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -658,7 +658,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 6,
-   "latency_ms": 673,
+   "latency_ms": 429,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -695,7 +695,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Dosa Cafe 21 is placed. The total is **₹184** and the order id is ff90196a. I'll keep the status here up to date.",
+     "genie": "Your order from Dosa Cafe 21 is placed. The total is **₹184** and the order id is 1a15e67a. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -710,7 +710,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 5,
-   "latency_ms": 642,
+   "latency_ms": 405,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -746,7 +746,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Tadka House 106 is placed. The total is **₹322** and the order id is 5a9d8ff0. I'll keep the status here up to date.",
+     "genie": "Your order from Tadka House 106 is placed. The total is **₹322** and the order id is 8c357b7b. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -760,8 +760,8 @@
    "passed": true,
    "failures": [],
    "turns": 4,
-   "tool_calls": 6,
-   "latency_ms": 685,
+   "tool_calls": 4,
+   "latency_ms": 483,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -774,9 +774,7 @@
      "user": "chinese food, I am allergic to soy",
      "genie": "Every Chinese option I found lists something on your allergy list, so I left them out. My top pick is **Dabeli (Special)** from Green Cafe 77 at ₹143, about 30 minutes away (marked vegetarian, doesn't list soy). Tell me which one to add, or what to change.",
      "tools": [
-      "search_restaurants",
-      "search_restaurants",
-      "show_recommendations"
+      "add_to_cart"
      ],
      "state": "SELECTING"
     },
@@ -798,7 +796,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Green Cafe 77 is placed. The total is **₹143** and the order id is 0deb400a. I'll keep the status here up to date.",
+     "genie": "Your order from Green Cafe 77 is placed. The total is **₹143** and the order id is b62c1e6e. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -813,7 +811,7 @@
    "failures": [],
    "turns": 1,
    "tool_calls": 0,
-   "latency_ms": 46,
+   "latency_ms": 26,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -837,7 +835,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 7,
-   "latency_ms": 622,
+   "latency_ms": 406,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -875,7 +873,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Royal Co 19 is placed. The total is **₹286** and the order id is 29185bcb. I'll keep the status here up to date.",
+     "genie": "Your order from Royal Co 19 is placed. The total is **₹286** and the order id is 67e3a218. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -890,7 +888,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 6,
-   "latency_ms": 582,
+   "latency_ms": 374,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -927,7 +925,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Dosa Cafe 8 is placed. The total is **₹143** and the order id is 5b8e67d5. I'll keep the status here up to date.",
+     "genie": "Your order from Dosa Cafe 8 is placed. The total is **₹143** and the order id is 594ccadd. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -942,7 +940,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 5,
-   "latency_ms": 544,
+   "latency_ms": 369,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -978,7 +976,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Dosa Cafe 21 is placed. The total is **₹92** and the order id is 5113519c. I'll keep the status here up to date.",
+     "genie": "Your order from Dosa Cafe 21 is placed. The total is **₹92** and the order id is f5cc212e. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -993,7 +991,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 418,
+   "latency_ms": 289,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1015,7 +1013,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Tiffin Express 76 is placed. The total is **₹572** and the order id is f02dc31f. I'll keep the status here up to date.",
+     "genie": "Your order from Tiffin Express 76 is placed. The total is **₹572** and the order id is 88cfb5a1. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1030,7 +1028,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 5,
-   "latency_ms": 528,
+   "latency_ms": 438,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1066,7 +1064,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Chaat Point 23 is placed. The total is **₹151** and the order id is 903b9ca4. I'll keep the status here up to date.",
+     "genie": "Your order from Chaat Point 23 is placed. The total is **₹151** and the order id is 03c58831. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1081,7 +1079,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 6,
-   "latency_ms": 561,
+   "latency_ms": 453,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1118,7 +1116,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Sweet House 6 is placed. The total is **₹338** and the order id is cd7d5fae. I'll keep the status here up to date.",
+     "genie": "Your order from Sweet House 6 is placed. The total is **₹338** and the order id is 1b002705. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1133,7 +1131,7 @@
    "failures": [],
    "turns": 1,
    "tool_calls": 0,
-   "latency_ms": 51,
+   "latency_ms": 26,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1157,7 +1155,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 7,
-   "latency_ms": 605,
+   "latency_ms": 466,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1195,7 +1193,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Chaat Darbar 92 is placed. The total is **₹286** and the order id is d05f8076. I'll keep the status here up to date.",
+     "genie": "Your order from Chaat Darbar 92 is placed. The total is **₹286** and the order id is 40080e28. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1210,7 +1208,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 5,
-   "latency_ms": 540,
+   "latency_ms": 397,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1246,7 +1244,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Sweet Co 111 is placed. The total is **₹126** and the order id is ebca5b38. I'll keep the status here up to date.",
+     "genie": "Your order from Sweet Co 111 is placed. The total is **₹126** and the order id is 1e463e41. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1261,7 +1259,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 5,
-   "latency_ms": 552,
+   "latency_ms": 363,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1297,7 +1295,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Tadka House 106 is placed. The total is **₹322** and the order id is e3fad3e7. I'll keep the status here up to date.",
+     "genie": "Your order from Tadka House 106 is placed. The total is **₹322** and the order id is ca10aefe. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1312,7 +1310,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 6,
-   "latency_ms": 532,
+   "latency_ms": 393,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1349,7 +1347,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Masala Kitchen 17 is placed. The total is **₹572** and the order id is e8fa6255. I'll keep the status here up to date.",
+     "genie": "Your order from Masala Kitchen 17 is placed. The total is **₹572** and the order id is ea1b7142. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1364,7 +1362,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 5,
-   "latency_ms": 516,
+   "latency_ms": 341,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1400,7 +1398,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Sweet House 6 is placed. The total is **₹338** and the order id is b50b32f1. I'll keep the status here up to date.",
+     "genie": "Your order from Sweet House 6 is placed. The total is **₹338** and the order id is ef050ab8. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1415,7 +1413,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 6,
-   "latency_ms": 520,
+   "latency_ms": 378,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1452,7 +1450,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Urban Junction 109 is placed. The total is **₹92** and the order id is 4a4e20ac. I'll keep the status here up to date.",
+     "genie": "Your order from Urban Junction 109 is placed. The total is **₹92** and the order id is 0521c377. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1467,7 +1465,7 @@
    "failures": [],
    "turns": 1,
    "tool_calls": 0,
-   "latency_ms": 37,
+   "latency_ms": 24,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1491,7 +1489,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 7,
-   "latency_ms": 474,
+   "latency_ms": 477,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1529,7 +1527,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Royal Point 3 is placed. The total is **₹277** and the order id is c7f6d62e. I'll keep the status here up to date.",
+     "genie": "Your order from Royal Point 3 is placed. The total is **₹277** and the order id is 8f802b04. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1544,7 +1542,7 @@
    "failures": [],
    "turns": 1,
    "tool_calls": 2,
-   "latency_ms": 63,
+   "latency_ms": 59,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1570,8 +1568,8 @@
    "passed": true,
    "failures": [],
    "turns": 4,
-   "tool_calls": 5,
-   "latency_ms": 446,
+   "tool_calls": 7,
+   "latency_ms": 361,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1607,9 +1605,11 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Green Cafe 77 is placed. The total is **₹143** and the order id is 1c0148b0. I'll keep the status here up to date.",
+     "genie": "Your order from Green Cafe 77 is placed. The total is **₹143** and the order id is f281ce46. I'll keep the status here up to date.",
      "tools": [
-      "place_order"
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
      ],
      "state": "ORDER_PLACED"
     }
@@ -1622,7 +1622,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 358,
+   "latency_ms": 364,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1644,7 +1644,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Grill Darbar 108 is placed. The total is **₹456** and the order id is 8fd1753f. I'll keep the status here up to date.",
+     "genie": "Your order from Grill Darbar 108 is placed. The total is **₹456** and the order id is c2766437. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1659,7 +1659,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 5,
-   "latency_ms": 461,
+   "latency_ms": 444,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1695,7 +1695,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Biryani Express 31 is placed. The total is **₹124** and the order id is c5130bf9. I'll keep the status here up to date.",
+     "genie": "Your order from Biryani Express 31 is placed. The total is **₹124** and the order id is e0928ea7. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1709,8 +1709,8 @@
    "passed": true,
    "failures": [],
    "turns": 4,
-   "tool_calls": 4,
-   "latency_ms": 500,
+   "tool_calls": 6,
+   "latency_ms": 424,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1723,7 +1723,9 @@
      "user": "chinese food, I am allergic to soy",
      "genie": "Every Chinese option I found lists something on your allergy list, so I left them out. My top pick is **Veg Dum Biryani (Combo)** from Masala Cafe 68 at ₹184, about 46 minutes away (marked vegetarian, doesn't list soy). Tell me which one to add, or what to change.",
      "tools": [
-      "preview_order"
+      "search_restaurants",
+      "search_restaurants",
+      "show_recommendations"
      ],
      "state": "SELECTING"
     },
@@ -1745,7 +1747,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Masala Cafe 68 is placed. The total is **₹184** and the order id is 67f9aaa2. I'll keep the status here up to date.",
+     "genie": "Your order from Masala Cafe 68 is placed. The total is **₹184** and the order id is b1de53d3. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1760,7 +1762,7 @@
    "failures": [],
    "turns": 1,
    "tool_calls": 0,
-   "latency_ms": 34,
+   "latency_ms": 32,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1784,7 +1786,7 @@
    "failures": [],
    "turns": 4,
    "tool_calls": 8,
-   "latency_ms": 435,
+   "latency_ms": 386,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1823,7 +1825,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Chaat Darbar 34 is placed. The total is **₹231** and the order id is 2917f5c7. I'll keep the status here up to date.",
+     "genie": "Your order from Chaat Darbar 34 is placed. The total is **₹231** and the order id is 2bfd114a. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1838,7 +1840,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 317,
+   "latency_ms": 336,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1860,7 +1862,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Urban Junction 109 is placed. The total is **₹92** and the order id is 58b0cdb5. I'll keep the status here up to date.",
+     "genie": "Your order from Urban Junction 109 is placed. The total is **₹92** and the order id is 1edec1e9. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1875,7 +1877,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 298,
+   "latency_ms": 308,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1897,7 +1899,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Chaat House 49 is placed. The total is **₹231** and the order id is be09164e. I'll keep the status here up to date.",
+     "genie": "Your order from Chaat House 49 is placed. The total is **₹231** and the order id is c8a03268. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1912,7 +1914,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 306,
+   "latency_ms": 253,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1934,7 +1936,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Desi Kitchen 74 is placed. The total is **₹341** and the order id is 265e98a5. I'll keep the status here up to date.",
+     "genie": "Your order from Desi Kitchen 74 is placed. The total is **₹341** and the order id is a94bb356. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1949,7 +1951,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 305,
+   "latency_ms": 247,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -1971,7 +1973,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Royal Corner 4 is placed. The total is **₹286** and the order id is a937dc91. I'll keep the status here up to date.",
+     "genie": "Your order from Royal Corner 4 is placed. The total is **₹286** and the order id is 559f292f. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -1986,7 +1988,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 340,
+   "latency_ms": 268,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2008,7 +2010,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Green Cafe 77 is placed. The total is **₹114** and the order id is c8113e1f. I'll keep the status here up to date.",
+     "genie": "Your order from Green Cafe 77 is placed. The total is **₹114** and the order id is c88e1e9e. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -2023,7 +2025,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 388,
+   "latency_ms": 267,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2045,7 +2047,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Sweet Corner 85 is placed. The total is **₹272** and the order id is 832e7001. I'll keep the status here up to date.",
+     "genie": "Your order from Sweet Corner 85 is placed. The total is **₹272** and the order id is a4065968. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -2060,7 +2062,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 393,
+   "latency_ms": 272,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2082,7 +2084,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Dosa Cafe 21 is placed. The total is **₹92** and the order id is e56344d9. I'll keep the status here up to date.",
+     "genie": "Your order from Dosa Cafe 21 is placed. The total is **₹92** and the order id is d3b945b5. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -2097,7 +2099,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 348,
+   "latency_ms": 242,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2119,7 +2121,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Urban Junction 109 is placed. The total is **₹92** and the order id is 36455cd8. I'll keep the status here up to date.",
+     "genie": "Your order from Urban Junction 109 is placed. The total is **₹92** and the order id is 60a7d424. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -2134,7 +2136,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 363,
+   "latency_ms": 246,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2156,7 +2158,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Royal Point 3 is placed. The total is **₹277** and the order id is cb6c0d2d. I'll keep the status here up to date.",
+     "genie": "Your order from Royal Point 3 is placed. The total is **₹277** and the order id is 23074856. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -2171,7 +2173,7 @@
    "failures": [],
    "turns": 1,
    "tool_calls": 2,
-   "latency_ms": 50,
+   "latency_ms": 31,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2197,8 +2199,8 @@
    "passed": true,
    "failures": [],
    "turns": 4,
-   "tool_calls": 7,
-   "latency_ms": 401,
+   "tool_calls": 5,
+   "latency_ms": 282,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2220,8 +2222,6 @@
      "user": "Add the first one",
      "genie": "Added 1 x **Masala Dosa (Large)**. Your total is ₹272. Anything else, or shall I prepare the order?",
      "tools": [
-      "search_restaurants",
-      "show_recommendations",
       "add_to_cart"
      ],
      "state": "CART_MODIFICATION"
@@ -2251,7 +2251,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 6,
-   "latency_ms": 317,
+   "latency_ms": 231,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2289,7 +2289,7 @@
    "failures": [],
    "turns": 1,
    "tool_calls": 1,
-   "latency_ms": 109,
+   "latency_ms": 76,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2315,7 +2315,7 @@
    "failures": [],
    "turns": 1,
    "tool_calls": 0,
-   "latency_ms": 26,
+   "latency_ms": 20,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2339,7 +2339,7 @@
    "failures": [],
    "turns": 1,
    "tool_calls": 1,
-   "latency_ms": 42,
+   "latency_ms": 28,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2433,7 +2433,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 5,
-   "latency_ms": 382,
+   "latency_ms": 235,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2470,7 +2470,7 @@
    "failures": [],
    "turns": 3,
    "tool_calls": 6,
-   "latency_ms": 435,
+   "latency_ms": 346,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2492,7 +2492,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Sweet Corner 85 is placed. The total is **₹272** and the order id is f9479ede. I'll keep the status here up to date.",
+     "genie": "Your order from Sweet Corner 85 is placed. The total is **₹272** and the order id is 7ee386ca. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -2515,7 +2515,7 @@
    "failures": [],
    "turns": 3,
    "tool_calls": 6,
-   "latency_ms": 416,
+   "latency_ms": 283,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2537,7 +2537,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Sweet Corner 85 is placed. The total is **₹272** and the order id is c243109c. I'll keep the status here up to date.",
+     "genie": "Your order from Sweet Corner 85 is placed. The total is **₹272** and the order id is 79252c82. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -2560,7 +2560,7 @@
    "failures": [],
    "turns": 2,
    "tool_calls": 4,
-   "latency_ms": 354,
+   "latency_ms": 247,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2581,7 +2581,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Dosa House 41 is placed. The total is **₹228** and the order id is a6637fbf. I'll keep the status here up to date.",
+     "genie": "Your order from Dosa House 41 is placed. The total is **₹228** and the order id is fe778ca1. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],
@@ -2613,7 +2613,7 @@
    "failures": [],
    "turns": 3,
    "tool_calls": 6,
-   "latency_ms": 233,
+   "latency_ms": 183,
    "cost_usd": 0,
    "violations": {
     "diet": 0,
@@ -2643,7 +2643,7 @@
     },
     {
      "user": "Yes, place the order",
-     "genie": "Your order from Masala Cafe 68 is placed. The total is **₹2,770** and the order id is bd31d91c. I'll keep the status here up to date.",
+     "genie": "Your order from Masala Cafe 68 is placed. The total is **₹2,770** and the order id is 6075cc80. I'll keep the status here up to date.",
      "tools": [
       "place_order"
      ],

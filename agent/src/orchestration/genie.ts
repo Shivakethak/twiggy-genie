@@ -85,6 +85,7 @@ export class Genie {
         }
       }
       usage = addUsage(session.usage, run.usage);
+      if (provider.name !== "rules") await tools.showMentioned(reply);
       // The model can't be the source of truth on whether an order exists.
       if (!tools.placed && /\border (is|has been|was) (now )?(placed|confirmed)\b/i.test(reply) && !tools.cards.order) say("\n\nTo be clear, no new order has been placed yet.");
     } catch (e) {

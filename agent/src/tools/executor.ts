@@ -111,6 +111,16 @@ export class ToolExecutor {
     return { ok: true, summary: `${picks.length} ${picks.length === 1 ? "pick" : "picks"}`, data: { shown: picks.map((p, i) => ({ position: i + 1, id: p.dish.id, name: p.dish.name })) }, cards: { recommendations: picks } };
   }
 
+  /** If the model names dishes it found but forgets the cards, show them, so "add the first one" works. */
+  async showMentioned(reply: string) {
+    if (this.cards.recommendations || this.cards.cart || this.cards.order || this.preview || this.memory.pending) return;
+    const text = reply.toLowerCase();
+    const named = new Map<string, string>();
+    for (const { dish } of this.found.values()) if (text.includes(dish.name.toLowerCase()) && !named.has(dish.name)) named.set(dish.name, dish.id);
+    const ids = [...named].sort(([a], [b]) => text.indexOf(a.toLowerCase()) - text.indexOf(b.toLowerCase())).slice(0, 4).map(([, id]) => id);
+    if (ids.length) await this.show_recommendations({ dish_ids: ids });
+  }
+
   private async view_cart(): Promise<ToolOutcome> {
     const cart = await this.commerce.viewCart(this.turn.userId);
     this.latestCart = cart; this.cards.cart = cart;
@@ -144,6 +154,8 @@ export class ToolExecutor {
     if (input.replace_cart && cart.items.length && cart.restaurant?.id !== dish.restaurant_id && !this.maySwitchRestaurant()) {
       throw deny("CART_RESTAURANT_CONFLICT", `The cart has items from ${cart.restaurant?.name}. Ask the user before replacing them.`);
     }
+    // "Order 10 biryanis", then "add the first one": still ten, even if the model forgot.
+    if (input.quantity === 1 && !cart.items.length && (this.turn.extraction.intent.quantity ?? 1) === 1) input.quantity = this.memory.constraints.quantity ?? 1;
     this.assertBudget((input.replace_cart ? 0 : cart.total) + dish.price * input.quantity);
     const out = await this.commerce.addToCart(this.turn.userId, { ...input, dish_id: dish.id });
     return this.cartChanged(out.cart, `${input.quantity} x ${dish.name} added`, { warnings: out.validation.warnings });
